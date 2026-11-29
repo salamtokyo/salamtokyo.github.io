@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en" data-checkout="overlay">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-no5N6PLpWghU561PWXNpPiCZGvZGqCPpOhHZ2pR9T/c=' https://payhip.com; style-src 'unsafe-inline' https://fonts.googleapis.com https://payhip.com; font-src https://fonts.gstatic.com https://payhip.com; img-src 'self' data: https://payhip.com https://*.payhip.com; frame-src https://payhip.com https://*.payhip.com https://shop.salamtokyo.com; connect-src https://payhip.com; base-uri 'none'; form-action https://payhip.com; object-src 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FBF6EE">
+<meta name="author" content="Tabibito">
+<title>Salam Tokyo · The Muslim Traveler's Guide to Tokyo</title>
+<meta property="og:title" content="Salam Tokyo · The Muslim Traveler's Guide to Tokyo">
+<meta property="og:description" content="Pray on time and eat halal every day in Tokyo, without wasting hours of your trip searching for where.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://salamtokyo.github.io/">
+<meta name="description" content="The Muslim traveler's guide to Tokyo: halal food sorted by level, prayer spots, konbini label decoder and tips from someone who lived, worked and prayed in Tokyo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://payhip.com">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=IBM+Plex+Sans+Arabic:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* Sakura Matcha, editorial edition: Japanese magazine typography (Mincho display + Gothic text), illustrated guides Yusuf & Amira */
+  --cream: #FBF6EE; --paper: #F4EBDD; --washi: #F7F0E4;
+  --matcha: #2F6B4F; --matcha-deep: #1F4A36; --matcha-soft: #EAF2EC;
+  --sakura: #E8A0B4; --sakura-soft: #FBE6EC; --sakura-ink: #9A3D5A;
+  --ink: #1F2A24; --muted: #4E5A53; --line: #E3D7C6; --red: #C8372D; --gold: #F2C14E;
+  --display: 'Shippori Mincho B1', 'Hiragino Mincho ProN', 'Yu Mincho', Georgia, serif;
+  --body: 'Zen Kaku Gothic New', 'Hiragino Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --jp: 'Zen Kaku Gothic New', 'Hiragino Sans', 'Yu Gothic', sans-serif;
+  --ar: 'IBM Plex Sans Arabic', 'Geeza Pro', sans-serif;
+  --ease: cubic-bezier(.2,.7,.2,1);
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 118px; }
+body { margin: 0; background: var(--cream); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.7; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+h1, h2, h3 { font-family: var(--display); font-weight: 800; line-height: 1.12; margin: 0; text-wrap: balance; color: var(--ink); letter-spacing: -.005em; }
+p { margin: 0; }
+a { color: var(--matcha); }
+:focus-visible { outline: 3px solid var(--sakura-ink); outline-offset: 3px; border-radius: 6px; }
+.wrap { width: min(1160px, 100% - 40px); margin-inline: auto; }
+.eyebrow { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 13px; letter-spacing: .18em; text-transform: uppercase; color: var(--matcha); }
+.eyebrow i { font-style: normal; font-family: var(--jp); letter-spacing: .1em; color: var(--sakura-ink); }
+.eyebrow::before { content: ""; width: 26px; height: 2px; background: currentColor; }
+
+/* launch bar: slow ticker */
+.launchbar { background: var(--ink); color: var(--cream); font-size: 14px; font-weight: 500; overflow: hidden; white-space: nowrap; }
+.launchbar .track { display: inline-flex; gap: 48px; padding: 9px 0; animation: tick 38s linear infinite; }
+.launchbar b { color: var(--sakura); letter-spacing: .12em; text-transform: uppercase; font-weight: 700; }
+@keyframes tick { to { transform: translateX(-50%); } }
+
+/* header + train navigation */
+.nav { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--cream) 90%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.nav .top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px 0 4px; }
+.logo { display: flex; align-items: baseline; gap: 10px; text-decoration: none; color: var(--ink); }
+.logo b { font-family: var(--display); font-size: 25px; font-weight: 800; letter-spacing: -.01em; }
+.logo .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--sakura); display: inline-block; }
+.logo span { font-family: var(--ar); color: var(--sakura-ink); font-size: 15px; }
+.line { position: relative; height: 40px; }
+.line .rail { position: absolute; left: 10px; right: 10px; top: 13px; height: 4px; border-radius: 4px; background: var(--matcha-soft); }
+.line .done { position: absolute; left: 10px; top: 13px; height: 4px; width: calc(100% - 20px); border-radius: 4px; background: var(--matcha); transform-origin: 0 50%; transform: scaleX(var(--p, 0)); }
+.line ol { list-style: none; margin: 0; padding: 0; position: absolute; inset: 0; display: flex; justify-content: space-between; }
+.line li { flex: 1 1 0; display: flex; justify-content: center; }
+.line li:first-child { justify-content: flex-start; } .line li:last-child { justify-content: flex-end; }
+.line a { position: relative; display: grid; justify-items: center; gap: 2px; text-decoration: none; color: var(--muted); font-size: 11.5px; font-weight: 700; letter-spacing: .04em; min-width: 44px; padding-top: 7px; }
+.line a::before { content: ""; width: 12px; height: 12px; border-radius: 50%; background: var(--cream); border: 3px solid var(--matcha); transition: transform .3s var(--ease), background .3s; }
+.line a.on { color: var(--ink); }
+.line a.on::before { background: var(--sakura); transform: scale(1.25); }
+.line a span { white-space: nowrap; }
+.train { position: absolute; top: 3px; left: 10px; width: 46px; height: 24px; margin-left: -23px; transform: translateX(var(--x, 0px)); pointer-events: none; z-index: 2; }
+.train svg { display: block; width: 46px; height: 24px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 50px; padding: 12px 24px; border-radius: 999px; font-family: var(--body); font-weight: 700; font-size: 16px; text-decoration: none; border: 2px solid transparent; cursor: pointer; position: relative; overflow: hidden; isolation: isolate; transition: transform .25s var(--ease), box-shadow .25s var(--ease); }
+.btn::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,.28) 50%, transparent 70%); transform: translateX(-120%); transition: transform .7s var(--ease); }
+.btn:hover { transform: translateY(-2px); }
+.btn:hover::after { transform: translateX(120%); }
+.btn-primary { background: var(--matcha); color: #fff; box-shadow: 0 10px 22px -10px rgba(47,107,79,.7); }
+.btn-ghost { background: transparent; color: var(--ink); border-color: var(--ink); }
+.btn-sakura { background: var(--sakura); color: var(--ink); }
+.btn-small { min-height: 44px; padding: 8px 18px; font-size: 15px; }
+.btn .arr { transition: transform .25s var(--ease); }
+.btn:hover .arr { transform: translateX(4px); }
+
+/* hero */
+.hero { padding: 48px 0 56px; position: relative; overflow: hidden; }
+.hero::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 1px 1px, rgba(47,107,79,.10) 1px, transparent 0) 0 0 / 22px 22px; mask-image: linear-gradient(180deg, #000 0%, transparent 85%); -webkit-mask-image: linear-gradient(180deg, #000 0%, transparent 85%); pointer-events: none; }
+.hero .wrap { position: relative; display: grid; grid-template-columns: 1.08fr .92fr; gap: 36px; align-items: center; }
+.kicker { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--matcha); }
+.kicker .pill { background: var(--matcha); color: #fff; border-radius: 999px; padding: 6px 12px; }
+.kicker .jp { font-family: var(--jp); letter-spacing: .3em; color: var(--sakura-ink); }
+.hero h1 { margin-top: 18px; font-size: clamp(32px, 4.2vw, 52px); line-height: 1.14; }
+.hero h1 em { font-style: normal; color: var(--matcha); background: linear-gradient(transparent 62%, color-mix(in srgb, var(--sakura) 70%, transparent) 62%, color-mix(in srgb, var(--sakura) 70%, transparent) 92%, transparent 92%) no-repeat 0 0 / 0% 100%; animation: mark 1s .5s var(--ease) forwards; }
+.hero h1 em + em { animation-delay: .9s; }
+@keyframes mark { to { background-size: 100% 100%; } }
+.hero .lede { font-size: 19px; color: var(--muted); max-width: 40ch; margin-top: 18px; }
+.ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.special-note { margin-top: 16px; font-size: 15px; font-weight: 700; color: var(--sakura-ink); }
+.note { margin-top: 6px; font-size: 14px; color: var(--muted); }
+.art { position: relative; }
+.hero-art { width: 100%; height: auto; display: block; overflow: visible; }
+.vertical { position: absolute; right: -10px; top: 10%; writing-mode: vertical-rl; font-family: var(--display); font-weight: 800; font-size: 24px; letter-spacing: .4em; color: var(--matcha); opacity: .85; }
+.sticker { position: absolute; display: flex; align-items: center; gap: 8px; background: #fff; border-radius: 14px; padding: 8px 12px; box-shadow: 0 10px 24px rgba(31,42,36,.14); font-weight: 700; font-size: 14px; animation: bob 5s ease-in-out infinite; }
+.sticker .k { font-family: var(--jp); font-weight: 700; font-size: 21px; }
+.sticker.no { left: -8px; top: auto; bottom: 7%; } .sticker.no .k { color: var(--red); }
+.sticker.yes { right: 0; bottom: 18%; animation-delay: -2.5s; } .sticker.yes .k { color: var(--matcha); }
+@keyframes bob { 0%, 100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-9px) rotate(1deg); } }
+/* character motion (SVG) */
+.enso { stroke-dasharray: 100; stroke-dashoffset: 100; animation: draw 1.8s .2s var(--ease) forwards; }
+@keyframes draw { to { stroke-dashoffset: 3; } }
+.who { animation: breathe 5s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
+.who.yusuf { animation-delay: -1.7s; }
+@keyframes breathe { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+.eyes { transform-box: fill-box; transform-origin: center; animation: blink 5.5s infinite; }
+.yusuf .eyes { animation-delay: -2.3s; }
+@keyframes blink { 0%, 93%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.1); } }
+.a-wave { transform-box: fill-box; transform-origin: 50% 10%; animation: wave 6s ease-in-out infinite; }
+@keyframes wave { 0%, 40%, 100% { transform: rotate(0); } 8%, 24% { transform: rotate(-9deg); } 16%, 32% { transform: rotate(6deg); } }
+.y-arm { transform-box: fill-box; transform-origin: 50% 8%; animation: peek 6s ease-in-out infinite; }
+@keyframes peek { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-3deg) translateY(-3px); } }
+.spark { transform-box: fill-box; transform-origin: center; animation: twinkle 2.6s ease-in-out infinite; }
+.spark.s2 { animation-delay: -1.3s; }
+@keyframes twinkle { 0%, 100% { transform: scale(1) rotate(0); opacity: 1; } 50% { transform: scale(.6) rotate(20deg); opacity: .6; } }
+.glow { animation: glow 2.4s ease-in-out infinite; }
+@keyframes glow { 50% { fill: #6FB08E; } }
+.petal { transform-box: fill-box; transform-origin: center; animation: fall 10s linear infinite; opacity: 0; }
+@keyframes fall { 0% { transform: translate(0, 0) rotate(0); opacity: 0; } 10% { opacity: .95; } 85% { opacity: .9; } 100% { transform: translate(-60px, 430px) rotate(320deg); opacity: 0; } }
+.branch { transform-box: fill-box; transform-origin: 0 100%; animation: sway 7s ease-in-out infinite; }
+@keyframes sway { 50% { transform: rotate(2deg); } }
+
+/* label ticker */
+.ticker { background: var(--matcha); color: #fff; overflow: hidden; white-space: nowrap; border-block: 1px solid var(--matcha-deep); }
+.ticker .track { display: inline-flex; gap: 28px; padding: 14px 0; animation: tick 46s linear infinite; }
+.ticker span { display: inline-flex; align-items: baseline; gap: 10px; font-size: 15px; font-weight: 500; }
+.ticker b { font-family: var(--jp); font-size: 22px; font-weight: 700; }
+.ticker .x b { color: #FFC3CF; } .ticker .ok b { color: #fff; }
+.ticker i { font-style: normal; opacity: .45; }
+
+/* proof */
+.proof { padding: 54px 0 10px; }
+.proof .wrap { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--ink); }
+.proof div { padding: 22px 26px 0 0; display: grid; gap: 6px; }
+.proof div + div { padding-left: 26px; border-left: 1px solid var(--line); }
+.proof b { font-family: var(--display); font-weight: 800; font-size: 44px; line-height: 1; color: var(--matcha); font-variant-numeric: tabular-nums; }
+.proof p { font-size: 15px; color: var(--muted); }
+
+section { padding: 96px 0; position: relative; }
+.section-head { max-width: 720px; display: grid; gap: 14px; margin-bottom: 44px; }
+.section-head h2 { font-size: clamp(30px, 4.4vw, 50px); }
+.section-head p { color: var(--muted); font-size: 18px; }
+
+/* guides: characters talking */
+.talk { display: flex; flex-wrap: wrap; gap: 14px 22px; margin: -18px 0 34px; }
+.say { display: flex; align-items: flex-end; gap: 10px; max-width: 460px; }
+.say svg.face { flex: none; width: 66px; height: 68px; }
+.say p { background: #fff; border: 1.5px solid var(--line); border-radius: 18px 18px 18px 4px; padding: 10px 14px; font-size: 15.5px; line-height: 1.45; box-shadow: 0 8px 18px -12px rgba(31,42,36,.4); }
+.say p small { display: block; font-size: 10.5px; font-weight: 700; letter-spacing: .16em; color: var(--sakura-ink); }
+.say.amira p { background: var(--matcha); border-color: var(--matcha); color: #fff; }
+.say.amira p small { color: #CFE3D6; }
+.say.amira { flex-direction: row-reverse; } .say.amira p { border-radius: 18px 18px 4px 18px; }
+.say svg.face { animation: nod 4s ease-in-out infinite; transform-origin: 50% 100%; }
+.say.amira svg.face { animation-delay: -2s; }
+@keyframes nod { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-4deg); } }
+
+/* traps */
+.traps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.trap { background: #fff; border: 1px solid var(--line); border-radius: 6px 26px 6px 26px; padding: 26px; display: grid; gap: 10px; align-content: start; position: relative; overflow: hidden; transition: transform .35s var(--ease), box-shadow .35s var(--ease); }
+.trap:hover { transform: translateY(-6px) rotate(-.4deg); box-shadow: 0 22px 40px -24px rgba(31,42,36,.5); }
+.trap .k { font-family: var(--jp); font-weight: 700; font-size: 48px; color: var(--red); line-height: 1.1; }
+.trap .stamp { position: absolute; right: 18px; top: 18px; width: 54px; height: 54px; border-radius: 50%; border: 2.5px solid var(--red); color: var(--red); display: grid; place-items: center; font-family: var(--jp); font-weight: 700; font-size: 13px; transform: rotate(12deg); opacity: .8; }
+.trap h3 { font-size: 23px; }
+.trap p { color: var(--muted); font-size: 16px; }
+.trap .read { font-size: 12.5px; font-weight: 700; letter-spacing: .14em; color: var(--muted); text-transform: uppercase; }
+
+/* levels */
+.levels-band { background: var(--paper); }
+.levels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.level { border-radius: 26px; padding: 28px; display: grid; gap: 12px; align-content: start; background: var(--cream); border: 1px solid var(--line); position: relative; transition: transform .35s var(--ease); }
+.level:hover { transform: translateY(-5px); }
+.hanko { width: 64px; height: 64px; border-radius: 16px; display: grid; place-items: center; font-family: var(--jp); font-weight: 700; font-size: 26px; color: #fff; transform: rotate(-6deg); box-shadow: inset 0 0 0 3px rgba(255,255,255,.35); }
+.h-cert { background: var(--matcha); } .h-owned { background: var(--sakura-ink); } .h-free { background: var(--gold); color: var(--ink); }
+.badge { justify-self: start; font-weight: 700; font-size: 12.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.level h3 { font-size: 25px; }
+.level p { color: var(--muted); font-size: 16px; }
+.callout { margin-top: 28px; background: var(--ink); color: var(--cream); border-radius: 26px; padding: 28px 32px; display: grid; grid-template-columns: auto 1fr; gap: 24px; align-items: center; }
+.callout b { font-family: var(--display); font-weight: 800; font-size: 56px; color: var(--sakura); line-height: 1; }
+.callout p { color: #E4DED3; }
+
+/* inside: editorial index */
+.inside-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 48px; border-top: 1px solid var(--ink); }
+.chapter { display: grid; grid-template-columns: 64px 1fr; gap: 18px; padding: 20px 0; border-bottom: 1px solid var(--line); transition: background .3s; position: relative; }
+.chapter::after { content: ""; position: absolute; left: 0; bottom: -1px; height: 2px; width: 100%; background: var(--sakura); transform: scaleX(0); transform-origin: 0 50%; transition: transform .5s var(--ease); }
+.chapter:hover::after { transform: scaleX(1); }
+.chapter .n { font-family: var(--display); font-weight: 800; font-size: 40px; line-height: 1; color: var(--matcha); }
+.chapter .topic { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+.chapter h3 { font-size: 21px; line-height: 1.3; }
+.chapter p { color: var(--muted); font-size: 16px; }
+.chapter .premium-note { display: inline-block; margin-top: 8px; font-size: 13px; font-weight: 700; color: var(--sakura-ink); background: var(--sakura-soft); border-radius: 999px; padding: 4px 10px; }
+
+/* preview */
+.preview-band { background: var(--ink); color: var(--cream); overflow: hidden; }
+.preview-band .section-head h2 { color: var(--cream); }
+.preview-band .section-head p { color: #D9D3C7; }
+.preview-band .eyebrow { color: var(--sakura); }
+.pages { --s: .43; display: flex; gap: 22px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 10px 4px 24px; scrollbar-color: var(--sakura) transparent; }
+.thumb { flex: none; scroll-snap-align: start; display: grid; gap: 10px; background: none; border: 0; padding: 0; color: inherit; font: inherit; text-align: left; cursor: zoom-in; }
+.thumb .frame { width: calc(559px * var(--s)); height: calc(794px * var(--s)); overflow: hidden; border-radius: 10px; box-shadow: 0 16px 34px rgba(0,0,0,.4); transition: transform .4s var(--ease); }
+.pages .thumb:nth-child(odd) .frame { transform: rotate(-1.2deg); }
+.pages .thumb:nth-child(even) .frame { transform: rotate(1deg) translateY(8px); }
+.pages .thumb:hover .frame { transform: translateY(-8px) rotate(0); }
+.thumb .frame .pg { transform: scale(var(--s)); }
+.thumb > span { font-size: 14px; font-weight: 700; color: #D9D3C7; }
+.swipe { font-size: 14px; color: #B9B3A7; margin-top: 4px; }
+dialog.lightbox { border: 0; padding: 0; background: transparent; max-width: none; max-height: none; overflow: visible; }
+dialog.lightbox::backdrop { background: rgba(20,26,22,.84); backdrop-filter: blur(3px); }
+dialog.lightbox[open] .box { animation: pop .35s var(--ease); }
+@keyframes pop { from { transform: scale(.94); opacity: 0; } }
+dialog.lightbox .box { position: relative; overflow: hidden; border-radius: 12px; }
+dialog.lightbox .pg { position: absolute; left: 0; top: 0; }
+dialog.lightbox .close { position: absolute; top: -54px; right: 0; min-height: 44px; color: #fff; border-color: #fff; }
+
+/* ebook page mockups (A5, 559x794): keep the ebook's own fonts */
+.pg { --display: 'Fredoka', 'Nunito', system-ui, sans-serif; --body: 'Nunito', system-ui, sans-serif; position: relative; width: 559px; height: 794px; overflow: hidden; background: var(--cream); color: var(--ink); font-family: var(--body); line-height: 1.6; transform-origin: 0 0; text-align: left; }
+.pg h2, .pg h3 { font-family: var(--display); font-weight: 700; line-height: 1.08; letter-spacing: 0; }
+.pg .rh { position: absolute; left: 40px; right: 40px; top: 22px; display: flex; justify-content: space-between; font-size: 10.5px; font-weight: 800; letter-spacing: .12em; color: var(--muted); padding-bottom: 8px; border-bottom: 1px solid #E3D2BD; }
+.pg .folio { position: absolute; left: 0; right: 0; bottom: 20px; text-align: center; }
+.pg .folio i { font-style: normal; font-family: var(--display); font-weight: 600; font-size: 12px; color: #fff; background: var(--matcha); border-radius: 999px; padding: 3px 10px; }
+.pg .toc { position: absolute; left: 40px; right: 40px; top: 62px; display: grid; gap: 0; }
+.pg .toc h2 { font-size: 32px; margin-bottom: 4px; }
+.pg .toc div { display: grid; grid-template-columns: 34px 1fr auto; gap: 12px; align-items: baseline; padding: 3px 0; border-bottom: 1px solid #E3D2BD; font-family: var(--display); font-weight: 600; font-size: 15.5px; line-height: 1.35; }
+.pg .toc div small { display: block; font-family: var(--body); font-weight: 400; font-size: 11px; line-height: 1.25; color: var(--muted); }
+.pg .toc div b { color: var(--sakura); font-weight: 700; font-size: 20px; }
+.pg .toc div em { font-style: normal; font-family: var(--body); font-weight: 800; font-size: 14px; color: var(--matcha); }
+.pg .bubble { position: absolute; top: 12px; width: 222px; box-sizing: border-box; border-radius: 16px; padding: 8px 11px; font-family: var(--display); font-weight: 500; font-size: 14.5px; line-height: 1.22; }
+.pg .bubble small { display: block; font-family: var(--body); font-size: 10px; font-weight: 800; letter-spacing: .12em; }
+.pg table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 12.5px; line-height: 1.42; }
+.pg th { text-align: left; padding: 6px 7px; font-size: 12px; color: #fff; background: var(--matcha); }
+.pg td { padding: 6px 7px; vertical-align: top; border-bottom: 1px solid #D9E6DD; }
+.pg tr:nth-child(even) td { background: var(--matcha-soft); }
+.pg tbody tr:nth-child(odd) td { background: #fff; }
+.pg .leg { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; font-size: 11.5px; line-height: 1.35; margin-top: 8px; }
+.pg .leg b { display: block; font-family: var(--display); font-weight: 600; font-size: 13px; margin-bottom: 4px; }
+.pg .leg p { display: flex; gap: 6px; align-items: center; margin-bottom: 4px; }
+.pg .leg p i { flex: none; width: 18px; height: 18px; border-radius: 50%; color: #fff; font-style: normal; font-family: var(--display); font-size: 11px; display: inline-grid; place-items: center; }
+
+/* story */
+.story .wrap { display: grid; grid-template-columns: .8fr 1.2fr; gap: 56px; align-items: start; }
+.story-card { background: var(--matcha); color: var(--cream); border-radius: 30px; padding: 32px; display: grid; gap: 14px; position: sticky; top: 130px; overflow: hidden; }
+.story-card .seal { position: absolute; right: -18px; top: -18px; width: 120px; height: 120px; border-radius: 50%; border: 2px dashed rgba(232,160,180,.6); display: grid; place-items: center; font-family: var(--jp); font-weight: 700; font-size: 26px; color: var(--sakura); animation: spin 40s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.story-card h3 { color: var(--cream); font-size: 30px; }
+.story-card ul { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+.story-text { display: grid; gap: 18px; font-size: 18px; max-width: 62ch; }
+.story-text blockquote { margin: 6px 0; padding: 24px 28px; background: var(--sakura-soft); border-radius: 22px; font-family: var(--display); font-weight: 700; font-size: 23px; line-height: 1.45; color: var(--sakura-ink); position: relative; }
+.story-text blockquote::before { content: "“"; position: absolute; left: 14px; top: -22px; font-size: 80px; line-height: 1; color: var(--sakura); }
+
+/* pricing */
+.pricing-band { background: var(--matcha-soft); overflow: hidden; }
+.pricing-band::before { content: "料金"; position: absolute; right: -10px; top: 40px; font-family: var(--display); font-weight: 800; font-size: clamp(120px, 20vw, 260px); line-height: 1; color: rgba(47,107,79,.06); pointer-events: none; }
+.plans { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; max-width: 940px; position: relative; }
+.plan { background: #fff; border-radius: 28px; padding: 32px; display: grid; gap: 16px; align-content: start; border: 2px solid var(--line); position: relative; transition: transform .35s var(--ease), box-shadow .35s var(--ease); }
+.plan:hover { transform: translateY(-4px); }
+.plan.featured { border-color: var(--matcha); box-shadow: 0 26px 50px -24px rgba(47,107,79,.55); }
+.plan .tag { position: absolute; top: -15px; right: 24px; background: var(--sakura); color: var(--ink); font-weight: 700; font-size: 13px; letter-spacing: .08em; padding: 6px 14px; border-radius: 999px; }
+.deal { justify-self: start; display: inline-block; background: var(--sakura-soft); color: var(--sakura-ink); font-weight: 700; font-size: 12.5px; letter-spacing: .1em; text-transform: uppercase; padding: 5px 11px; border-radius: 999px; }
+.plan h3 { font-size: 30px; }
+.price { display: flex; align-items: baseline; gap: 10px; }
+.price b { font-family: var(--display); font-weight: 800; font-size: 62px; line-height: 1; font-variant-numeric: tabular-nums; }
+.price span { color: var(--muted); font-size: 15px; }
+.plan ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.plan li { display: grid; grid-template-columns: 22px 1fr; gap: 10px; font-size: 16px; line-height: 1.55; }
+.plan li::before { content: "✓"; font-weight: 700; color: var(--matcha); }
+.plan li.plus::before { content: "+"; color: var(--sakura-ink); font-size: 20px; line-height: 1.2; }
+.plan .btn { width: 100%; }
+.plan .buy.busy { pointer-events: none; opacity: .75; }
+.fine { font-size: 14px; color: var(--muted); margin-top: 20px; display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.fine span::before { content: "● "; color: var(--matcha); font-size: 9px; vertical-align: 2px; }
+.bonus-covers { --s: .15; display: flex; justify-content: center; padding: 6px 0 0; }
+.bonus-covers .thumb { margin-left: -16px; }
+.bonus-covers .thumb:first-child { margin-left: 0; }
+.bonus-covers .thumb .frame { transition: transform .4s var(--ease); }
+.bonus-covers .thumb:nth-child(odd) .frame { transform: rotate(-4deg); }
+.bonus-covers .thumb:nth-child(even) .frame { transform: rotate(3deg) translateY(6px); }
+.bonus-covers .thumb:hover .frame { transform: translateY(-10px) rotate(0); position: relative; z-index: 2; }
+.bonus-covers .frame { border-radius: 6px; box-shadow: 0 8px 18px rgba(31,42,36,.22); }
+.bonus-names { text-align: center; font-size: 13px; font-weight: 700; color: var(--matcha); margin-top: 2px; }
+.bonus-names span { font-weight: 500; color: var(--muted); font-size: 12px; }
+
+/* faq */
+.faq { display: grid; gap: 12px; max-width: 840px; }
+details { background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 4px 24px; transition: border-color .3s; }
+details[open] { border-color: var(--matcha); }
+summary { cursor: pointer; font-family: var(--display); font-weight: 700; font-size: 19px; padding: 18px 0; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; font-family: var(--body); font-size: 26px; color: var(--matcha); line-height: 1; transition: transform .3s var(--ease); }
+details[open] summary::after { transform: rotate(45deg); }
+details p { padding-bottom: 20px; color: var(--muted); }
+
+/* footer */
+footer { background: var(--ink); color: #D9D3C7; padding: 0 0 36px; font-size: 15px; overflow: hidden; }
+.bye { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: end; }
+.bye h2 { color: var(--cream); font-size: clamp(30px, 4vw, 46px); padding: 56px 0 20px; }
+.bye h2 span { display: block; font-family: var(--jp); font-size: .5em; color: var(--sakura); letter-spacing: .3em; margin-top: 8px; }
+.foot-art { width: 100%; max-width: 440px; height: auto; display: block; justify-self: end; margin-top: 24px; }
+.foot-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; align-items: center; border-top: 1px solid rgba(255,255,255,.12); padding-top: 24px; }
+footer b { font-family: var(--display); font-weight: 800; color: var(--cream); font-size: 22px; }
+footer a { color: var(--sakura); }
+
+/* scroll reveal: CSS only, no JavaScript (browsers without support just show everything) */
+@supports (animation-timeline: view()) {
+  .rv { animation: rise linear both; animation-timeline: view(); animation-range: entry 5% entry 45%; }
+  .rv-s > * { animation: rise linear both; animation-timeline: view(); animation-range: entry 5% entry 50%; }
+  .say { animation: popin linear both; animation-timeline: view(); animation-range: entry 10% entry 50%; }
+}
+@keyframes rise { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
+@keyframes popin { from { opacity: 0; transform: scale(.85) translateY(14px); } to { opacity: 1; transform: none; } }
+
+@media (max-width: 900px) {
+  .hero .wrap, .story .wrap, .bye { grid-template-columns: 1fr; }
+  .hero { padding-top: 26px; }
+  .art { max-width: 380px; margin-inline: auto; width: 100%; }
+  .vertical { display: none; }
+  .sticker.no { top: auto; bottom: 5%; left: -4px; } .sticker.yes { bottom: 2%; right: -4px; }
+  .traps, .levels, .inside-grid, .plans { grid-template-columns: 1fr; }
+  .proof .wrap { grid-template-columns: 1fr; }
+  .proof div, .proof div + div { padding: 16px 0; border-left: 0; border-bottom: 1px solid var(--line); }
+  .story-card { position: static; }
+  section { padding: 68px 0; }
+  .pages { --s: .38; }
+  .bonus-covers { --s: .13; }
+  .line a span { display: none; }
+  .line { height: 30px; }
+  .foot-art { justify-self: center; }
+  .bye h2 { padding-bottom: 0; }
+}
+@media (max-width: 420px) {
+  .nav .btn-small { padding: 8px 14px; }
+  .logo span { display: none; }
+  .callout { grid-template-columns: 1fr; }
+  .bonus-covers { --s: .112; } .bonus-covers .thumb { margin-left: -12px; }
+  .say svg.face { width: 54px; height: 56px; }
+  .vertical { font-size: 18px; right: -4px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .enso { stroke-dashoffset: 3; } .petal { opacity: 0; } .hero h1 em { background-size: 100% 100%; }
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<symbol id="yusuf" viewBox="0 0 200 400"><ellipse cx="100" cy="388" rx="62" ry="8" fill="#000" fill-opacity=".12"/><rect x="69" y="252" width="30" height="116" rx="8" fill="#2B2F3A"/><rect x="101" y="252" width="30" height="116" rx="8" fill="#2B2F3A"/><rect x="58" y="360" width="44" height="20" rx="10" fill="#F4F1EA"/><rect x="98" y="360" width="44" height="20" rx="10" fill="#F4F1EA"/><rect x="62" y="136" width="76" height="126" rx="26" fill="#FFF"/><path d="M58 160 Q58 136 84 136 L94 136 L92 270 L64 270 Q58 270 58 262 Z" fill="#3E7D5E"/><path d="M142 160 Q142 136 116 136 L106 136 L108 270 L136 270 Q142 270 142 262 Z" fill="#3E7D5E"/><rect x="40" y="146" width="22" height="100" rx="11" fill="#3E7D5E"/><rect x="138" y="146" width="22" height="100" rx="11" fill="#3E7D5E"/><circle cx="51" cy="252" r="11" fill="#B07A55"/><circle cx="149" cy="252" r="11" fill="#B07A55"/><line x1="72" y1="140" x2="128" y2="214" stroke="#E8A0B4" stroke-width="7" stroke-linecap="round"/><rect x="108" y="200" width="42" height="28" rx="11" fill="#E8A0B4"/><rect x="88" y="116" width="24" height="26" rx="8" fill="#B07A55"/><circle cx="60" cy="94" r="8" fill="#B07A55"/><circle cx="140" cy="94" r="8" fill="#B07A55"/><circle cx="100" cy="92" r="40" fill="#B07A55"/><path d="M60 86 C56 48 82 34 106 36 C130 38 148 54 140 86 C136 72 128 66 116 64 C110 54 96 52 86 58 C74 62 64 72 60 86 Z" fill="#1E1A17"/><path d="M84 46 C92 30 116 30 124 42 C114 38 100 40 92 50 Z" fill="#1E1A17"/><circle cx="74" cy="104" r="6" fill="#E07A5F" fill-opacity=".35"/><circle cx="126" cy="104" r="6" fill="#E07A5F" fill-opacity=".35"/><circle cx="85" cy="92" r="4.5" fill="#1E1A17"/><circle cx="115" cy="92" r="4.5" fill="#1E1A17"/><path d="M77 80 Q85 76 93 80" stroke="#1E1A17" stroke-width="4" stroke-linecap="round" fill="none"/><path d="M107 80 Q115 76 123 80" stroke="#1E1A17" stroke-width="4" stroke-linecap="round" fill="none"/><path d="M89 108 Q100 118 111 108" stroke="#6B3A28" stroke-width="3.5" stroke-linecap="round" fill="none"/></symbol>
+<symbol id="amira" viewBox="0 0 200 400"><ellipse cx="100" cy="388" rx="58" ry="8" fill="#000" fill-opacity=".12"/><path d="M72 250 L99 250 L99 368 L66 368 Z" fill="#3A3A48"/><path d="M101 250 L128 250 L134 368 L101 368 Z" fill="#3A3A48"/><rect x="60" y="360" width="42" height="20" rx="10" fill="#F4F1EA"/><rect x="98" y="360" width="42" height="20" rx="10" fill="#F4F1EA"/><rect x="70" y="148" width="60" height="130" rx="14" fill="#FFF"/><path d="M58 156 Q60 140 90 140 L94 140 L92 300 L52 296 Z" fill="#F4E3D7"/><path d="M142 156 Q140 140 110 140 L106 140 L108 300 L148 296 Z" fill="#F4E3D7"/><rect x="42" y="156" width="20" height="104" rx="10" fill="#F4E3D7"/><rect x="138" y="156" width="20" height="104" rx="10" fill="#F4E3D7"/><circle cx="52" cy="266" r="10" fill="#D9A27E"/><circle cx="148" cy="266" r="10" fill="#D9A27E"/><line x1="128" y1="160" x2="84" y2="236" stroke="#2F6B4F" stroke-width="5" stroke-linecap="round"/><rect x="64" y="228" width="34" height="26" rx="9" fill="#2F6B4F"/><path d="M56 98 C50 38 150 38 144 98 L150 166 Q100 184 50 166 Z" fill="#E8A0B4"/><ellipse cx="100" cy="98" rx="31" ry="36" fill="#D9A27E"/><circle cx="89" cy="97" r="4.3" fill="#3A2A22"/><circle cx="111" cy="97" r="4.3" fill="#3A2A22"/><circle cx="80" cy="107" r="5.5" fill="#E07A5F" fill-opacity=".35"/><circle cx="120" cy="107" r="5.5" fill="#E07A5F" fill-opacity=".35"/><path d="M82 85 Q89 82 96 85" stroke="#3A2A22" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M104 85 Q111 82 118 85" stroke="#3A2A22" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M91 110 Q100 123 109 110 Z" fill="#7A3B2E"/></symbol>
+<symbol id="pin" viewBox="-12 -34 24 34" overflow="visible"><path d="M0 0 C-10 -12 -12 -18 -12 -22 a12 12 0 1 1 24 0 c0 4 -2 10 -12 22 Z"/></symbol>
+<symbol id="say-yusuf-shock" viewBox="44 16 112 112"><path d="M52 140 C52 112 66 100 84 100 L116 100 C134 100 148 112 148 140 Z" fill="#3E7D5E"/><path d="M92 100 L108 100 L105 140 L89 140 Z" fill="#FFFFFF"/><path d="M120 102 L100 138" stroke="#E8A0B4" stroke-width="6" stroke-linecap="round"/><g class="head"><rect x="91" y="88" width="18" height="24" rx="6" fill="#9A6744"/><circle cx="109" cy="50" r="35" fill="#1E1A17"/><circle cx="88" cy="42" r="24" fill="#1E1A17"/><circle cx="74" cy="56" r="12" fill="#1E1A17"/><circle cx="67" cy="66" r="8" fill="#B07A55"/><circle cx="133" cy="66" r="8" fill="#B07A55"/><circle cx="100" cy="64" r="33" fill="#B07A55"/><path d="M81.0 50.75 Q86.7 42.75 92.4 45.75" stroke="#1E1A17" stroke-width="3.8" fill="none" stroke-linecap="round"/><path d="M119.0 50.75 Q113.3 42.75 107.6 45.75" stroke="#1E1A17" stroke-width="3.8" fill="none" stroke-linecap="round"/><g class="eyes"><circle cx="86.7" cy="64" r="6.27" fill="#1E1A17"/><circle cx="113.3" cy="64" r="6.27" fill="#1E1A17"/></g><circle cx="80.05" cy="73.5" r="7.125" fill="#C9805E" opacity=".75"/><circle cx="119.95" cy="73.5" r="7.125" fill="#C9805E" opacity=".75"/><ellipse cx="100.0" cy="83.0" rx="4.75" ry="6.175" fill="#6B3A28"/><path d="M134 40 C129 48 129 53 134 53 C139 53 139 48 134 40 Z" fill="#8CCBEA" stroke="#4E9CC6" stroke-width="1.2"/></g></symbol><symbol id="say-amira-wink" viewBox="44 16 112 112"><path d="M50 140 C50 116 64 108 84 108 L116 108 C136 108 150 116 150 140 Z" fill="#F4E3D7"/><path d="M93 110 L107 110 L106 140 L92 140 Z" fill="#FFFFFF"/><g class="head"><path d="M60 70 C58 40 78 26 100 26 C124 26 142 42 140 70 C142 92 150 112 160 128 C138 140 108 142 68 138 C64 116 61 92 60 70 Z" fill="#E8A0B4"/><ellipse cx="100.0" cy="68" rx="28" ry="32" fill="#D9A27E"/><path d="M82.0 51.5 Q87.4 48.5 92.80000000000001 53.5" stroke="#3A2A22" stroke-width="3.6" fill="none" stroke-linecap="round"/><path d="M118.0 47.5 Q112.6 41.5 107.19999999999999 49.5" stroke="#3A2A22" stroke-width="3.6" fill="none" stroke-linecap="round"/><g class="eyes"><circle cx="87.4" cy="66" r="4.680000000000001" fill="#1E1A17"/></g><path d="M107.19999999999999 67.8 Q112.6 60.6 118.0 67.8" stroke="#1E1A17" stroke-width="3.06" fill="none" stroke-linecap="round"/><circle cx="81.10000000000001" cy="75.0" r="6.75" fill="#E58F72" opacity=".75"/><circle cx="118.89999999999999" cy="75.0" r="6.75" fill="#E58F72" opacity=".75"/><path d="M92.8 83.1 Q100.9 88.5 109.0 78.6" stroke="#6B3A28" stroke-width="3.06" fill="none" stroke-linecap="round"/></g><path d="M124 134 L116 142" stroke="#2F6B4F" stroke-width="5" stroke-linecap="round"/></symbol><symbol id="say-amira-happy" viewBox="44 16 112 112"><path d="M50 140 C50 116 64 108 84 108 L116 108 C136 108 150 116 150 140 Z" fill="#F4E3D7"/><path d="M93 110 L107 110 L106 140 L92 140 Z" fill="#FFFFFF"/><g class="head"><path d="M60 70 C58 40 78 26 100 26 C124 26 142 42 140 70 C142 92 150 112 160 128 C138 140 108 142 68 138 C64 116 61 92 60 70 Z" fill="#E8A0B4"/><ellipse cx="100.0" cy="68" rx="28" ry="32" fill="#D9A27E"/><path d="M82.0 52.5 Q87.4 48.0 92.80000000000001 51.5" stroke="#3A2A22" stroke-width="3.6" fill="none" stroke-linecap="round"/><path d="M118.0 52.5 Q112.6 48.0 107.19999999999999 51.5" stroke="#3A2A22" stroke-width="3.6" fill="none" stroke-linecap="round"/><path d="M82.0 67.8 Q87.4 60.6 92.80000000000001 67.8" stroke="#1E1A17" stroke-width="3.06" fill="none" stroke-linecap="round"/><path d="M107.19999999999999 67.8 Q112.6 60.6 118.0 67.8" stroke="#1E1A17" stroke-width="3.06" fill="none" stroke-linecap="round"/><circle cx="81.10000000000001" cy="75.0" r="6.75" fill="#E58F72" opacity=".75"/><circle cx="118.89999999999999" cy="75.0" r="6.75" fill="#E58F72" opacity=".75"/><path d="M90.1 78.6 L109.9 82.2 Q105.4 93.0 97.3 89.39999999999999 Q92.8 86.7 90.1 78.6 Z" fill="#6B3A28"/><path d="M97.3 89.03999999999999 Q101.8 85.8 105.4 88.5 Q102.7 91.2 97.3 89.03999999999999 Z" fill="#E0846E"/></g><path d="M124 134 L116 142" stroke="#2F6B4F" stroke-width="5" stroke-linecap="round"/></symbol><symbol id="say-yusuf-relief" viewBox="44 16 112 112"><path d="M52 140 C52 112 66 100 84 100 L116 100 C134 100 148 112 148 140 Z" fill="#3E7D5E"/><path d="M92 100 L108 100 L105 140 L89 140 Z" fill="#FFFFFF"/><path d="M120 102 L100 138" stroke="#E8A0B4" stroke-width="6" stroke-linecap="round"/><g class="head"><rect x="91" y="88" width="18" height="24" rx="6" fill="#9A6744"/><circle cx="109" cy="50" r="35" fill="#1E1A17"/><circle cx="88" cy="42" r="24" fill="#1E1A17"/><circle cx="74" cy="56" r="12" fill="#1E1A17"/><circle cx="67" cy="66" r="8" fill="#B07A55"/><circle cx="133" cy="66" r="8" fill="#B07A55"/><circle cx="100" cy="64" r="33" fill="#B07A55"/><path d="M81.0 49.75 Q86.7 45.25 92.4 48.75" stroke="#1E1A17" stroke-width="3.8" fill="none" stroke-linecap="round"/><path d="M119.0 49.75 Q113.3 45.25 107.6 48.75" stroke="#1E1A17" stroke-width="3.8" fill="none" stroke-linecap="round"/><path d="M81.0 65.9 Q86.7 58.3 92.4 65.9" stroke="#1E1A17" stroke-width="3.23" fill="none" stroke-linecap="round"/><path d="M107.6 65.9 Q113.3 58.3 119.0 65.9" stroke="#1E1A17" stroke-width="3.23" fill="none" stroke-linecap="round"/><circle cx="80.05" cy="73.5" r="7.125" fill="#C9805E" opacity=".75"/><circle cx="119.95" cy="73.5" r="7.125" fill="#C9805E" opacity=".75"/><path d="M92.4 80.15 Q100.0 87.75 107.6 79.2" stroke="#6B3A28" stroke-width="3.23" fill="none" stroke-linecap="round"/></g></symbol></defs></svg>
+
+<div class="launchbar" role="note"><div class="track"><span><b>Launch special</b> · Guide €15 instead of €19 · Premium €19 instead of €25 · first week only</span><span aria-hidden="true">✿</span><span><b>Launch special</b> · Guide €15 instead of €19 · Premium €19 instead of €25 · first week only</span><span aria-hidden="true">✿</span><span><b>Launch special</b> · Guide €15 instead of €19 · Premium €19 instead of €25 · first week only</span><span aria-hidden="true">✿</span><span><b>Launch special</b> · Guide €15 instead of €19 · Premium €19 instead of €25 · first week only</span><span aria-hidden="true">✿</span></div></div>
+
+<header class="nav">
+  <div class="wrap">
+    <div class="top">
+      <a class="logo" href="#top" aria-label="Salam Tokyo, back to top"><b>Salam Tokyo</b><i class="dot" aria-hidden="true"></i><span lang="ar" dir="rtl">سلام طوكيو</span></a>
+      <a class="btn btn-primary btn-small" href="#pricing">Get the guide</a>
+    </div>
+    <nav class="line" aria-label="Sections">
+      <div class="rail"></div><div class="done"></div>
+      <div class="train"><svg viewBox="0 0 46 24" aria-hidden="true"><rect x="1" y="2" width="44" height="17" rx="7" fill="#9ACD32"/><rect x="1" y="2" width="44" height="17" rx="7" fill="#2F6B4F" opacity=".25"/><rect x="5" y="5" width="9" height="7" rx="2" fill="#FBF6EE"/><rect x="17" y="5" width="9" height="7" rx="2" fill="#FBF6EE"/><rect x="29" y="5" width="12" height="7" rx="2" fill="#FBF6EE"/><rect x="1" y="13.5" width="44" height="2.5" fill="#2F6B4F"/><circle cx="11" cy="21" r="2.6" fill="#1F2A24"/><circle cx="35" cy="21" r="2.6" fill="#1F2A24"/></svg></div>
+      <ol><li><a href="#traps" aria-label="Traps"><span>Traps</span></a></li><li><a href="#levels" aria-label="Levels"><span>Levels</span></a></li><li><a href="#inside" aria-label="Inside"><span>Inside</span></a></li><li><a href="#preview" aria-label="Pages"><span>Pages</span></a></li><li><a href="#story" aria-label="Story"><span>Story</span></a></li><li><a href="#pricing" aria-label="Prices"><span>Prices</span></a></li><li><a href="#faq" aria-label="FAQ"><span>FAQ</span></a></li></ol>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <p class="kicker"><span class="pill">For Muslim travelers</span><span>First trip to Tokyo</span><span class="jp" lang="ja">東京</span></p>
+        <h1>How to <em>pray on time</em> and <em>eat halal</em> every day in Tokyo, without wasting hours of your trip searching for where.</h1>
+        <p class="lede">Where to eat, where to pray, and how to read a food label in Japanese. Written by a Muslim traveler who speaks Japanese, lived in Tokyo and checked every address.</p>
+        <div class="ctas">
+          <a class="btn btn-primary" href="#pricing">Get the guide · launch special €15 <span class="arr" aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost" href="#preview">Look inside</a>
+        </div>
+        <p class="special-note">Launch special: <s>€19</s> €15 for the first week.</p>
+        <p class="note">Instant PDF download · Works on your phone, offline</p>
+      </div>
+      <div class="art">
+        <svg class="hero-art" viewBox="0 0 520 440" role="img" aria-label="Yusuf and Amira in Tokyo: Amira waves, Yusuf checks the guide on his phone">
+  <defs><clipPath id="disc"><circle cx="260" cy="220" r="196"/></clipPath></defs>
+  <circle cx="260" cy="220" r="196" fill="#EAF2EC"/>
+  <g clip-path="url(#disc)"><g transform="translate(262 0)">
+  <path d="M-30 400 L-6 200 L-3 120 L3 120 L6 200 L30 400 L18 400 L2 230 L-2 230 L-18 400 Z" fill="#D9503F"/>
+  <rect x="-16" y="252" width="32" height="10" rx="3" fill="#fff"/><rect x="-9" y="190" width="18" height="8" rx="3" fill="#fff"/>
+  <rect x="-22" y="318" width="44" height="9" rx="3" fill="#D9503F"/><path d="M0 120 L0 96" stroke="#D9503F" stroke-width="3"/></g>
+<g fill="#3E7D5E" opacity=".5"><path d="M428 400 L434 230 L436 96 L438 230 L444 400 Z"/><rect x="429" y="196" width="14" height="9" rx="3"/>
+  <path d="M86 400 L86 250 L112 250 L112 400 Z"/><path d="M116 400 L116 280 L140 280 L140 400 Z" opacity=".7"/></g>
+<g fill="#fff" opacity=".9"><rect x="300" y="132" width="60" height="14" rx="7"/><rect x="318" y="122" width="30" height="14" rx="7"/><rect x="120" y="150" width="54" height="12" rx="6"/></g>
+<circle cx="380" cy="110" r="30" fill="#F7D5DF"/><rect x="0" y="372" width="520" height="80" fill="#DCE9E0"/></g>
+  <circle class="enso" cx="260" cy="220" r="204" fill="none" stroke="#2F6B4F" stroke-width="5" stroke-linecap="round" pathLength="100"/>
+  <g transform="translate(62 72) scale(1.2)"><g class="who amira"><g><ellipse cx="100" cy="290" rx="44" ry="5" fill="#000" opacity=".1"/><rect x="78" y="190" width="22" height="92" rx="6" fill="#3A3948"/><rect x="100" y="190" width="22" height="92" rx="6" fill="#3A3948"/><rect x="70" y="274" width="30" height="13" rx="6.5" fill="#F4F0E8"/><rect x="100" y="274" width="30" height="13" rx="6.5" fill="#F4F0E8"/><rect x="70" y="283" width="30" height="4" rx="2" fill="#D6CFC2"/><rect x="100" y="283" width="30" height="4" rx="2" fill="#D6CFC2"/><g transform="rotate(4 100 200)"><g transform="translate(66 124)"><g transform="rotate(150)"><g><rect x="-10.5" y="-10.5" width="21" height="61" rx="10.5" fill="#F4E3D7"/><g transform="translate(0 40)"><g transform="rotate(10)"><g class="a-wave"><rect x="-10.5" y="-10.5" width="21" height="46.5" rx="10.5" fill="#F4E3D7"/><g transform="translate(0 36)"><rect x="-9.1" y="8" width="5.2" height="13" rx="2.6" fill="#D9A27E" transform="rotate(14 -6.5 8)"/><rect x="-4.800000000000001" y="8" width="5.2" height="13" rx="2.6" fill="#D9A27E" transform="rotate(4 -2.2 8)"/><rect x="-0.3999999999999999" y="8" width="5.2" height="13" rx="2.6" fill="#D9A27E" transform="rotate(-4 2.2 8)"/><rect x="3.9" y="8" width="5.2" height="13" rx="2.6" fill="#D9A27E" transform="rotate(-14 6.5 8)"/><rect x="7" y="-2" width="5.2" height="11" rx="2.6" fill="#D9A27E" transform="rotate(-48 9.6 0)"/><ellipse cy="5" rx="10" ry="9.5" fill="#D9A27E"/><path d="M14 2 Q20 12 15 24" stroke="#2F6B4F" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M21 -2 Q29 12 22 29" stroke="#2F6B4F" stroke-width="3" fill="none" stroke-linecap="round"/></g></g></g></g></g></g></g><path d="M60 124 C60 112 70 106 82 106 L118 106 C130 106 140 112 140 124 L144 220 C144 224 141 226 137 226 L63 226 C59 226 56 224 56 220 Z" fill="#F4E3D7"/><path d="M93 110 L107 110 L106 226 L92 226 Z" fill="#FFFFFF"/><path d="M118 120 L86 196" stroke="#2F6B4F" stroke-width="5" stroke-linecap="round"/><rect x="70" y="186" width="32" height="22" rx="8" fill="#2F6B4F" transform="rotate(-8 86 197)"/><g transform="translate(134 124)"><g transform="rotate(-8)"><g><rect x="-10.5" y="-10.5" width="21" height="61" rx="10.5" fill="#F4E3D7"/><g transform="translate(0 40)"><g transform="rotate(4)"><g><rect x="-10.5" y="-10.5" width="21" height="46.5" rx="10.5" fill="#F4E3D7"/><g transform="translate(0 36)"><circle cy="4" r="9.5" fill="#D9A27E"/></g></g></g></g></g></g></g><g class="head"><path d="M60 70 C58 40 78 26 100 26 C124 26 142 42 140 70 C142 92 150 112 160 128 C138 140 108 142 68 138 C64 116 61 92 60 70 Z" fill="#E8A0B4"/><ellipse cx="98.8" cy="68" rx="28" ry="32" fill="#D9A27E"/><path d="M79.0 52.5 Q84.4 47.5 89.80000000000001 52.5" stroke="#3A2A22" stroke-width="3.6" fill="none" stroke-linecap="round"/><path d="M115.0 52.5 Q109.6 47.5 104.19999999999999 52.5" stroke="#3A2A22" stroke-width="3.6" fill="none" stroke-linecap="round"/><g class="eyes"><circle cx="84.4" cy="66" r="4.680000000000001" fill="#1E1A17"/><circle cx="109.6" cy="66" r="4.680000000000001" fill="#1E1A17"/></g><circle cx="78.10000000000001" cy="75.0" r="6.75" fill="#E58F72" opacity=".75"/><circle cx="115.89999999999999" cy="75.0" r="6.75" fill="#E58F72" opacity=".75"/><path d="M86.19999999999999 78.6 L106.0 82.2 Q101.5 93.0 93.39999999999999 89.39999999999999 Q88.89999999999999 86.7 86.19999999999999 78.6 Z" fill="#6B3A28"/><path d="M93.39999999999999 89.03999999999999 Q97.89999999999999 85.8 101.5 88.5 Q98.8 91.2 93.39999999999999 89.03999999999999 Z" fill="#E0846E"/></g></g></g></g></g>
+  <g transform="translate(232 60) scale(1.22)"><g class="who yusuf"><g><ellipse cx="100" cy="290" rx="44" ry="5" fill="#000" opacity=".1"/><rect x="78" y="190" width="22" height="92" rx="6" fill="#262B36"/><rect x="100" y="190" width="22" height="92" rx="6" fill="#262B36"/><rect x="70" y="274" width="30" height="13" rx="6.5" fill="#F4F0E8"/><rect x="100" y="274" width="30" height="13" rx="6.5" fill="#F4F0E8"/><rect x="70" y="283" width="30" height="4" rx="2" fill="#D6CFC2"/><rect x="100" y="283" width="30" height="4" rx="2" fill="#D6CFC2"/><g transform="rotate(-4 100 200)"><g transform="translate(64 112)"><g transform="rotate(8)"><g><rect x="-10.5" y="-10.5" width="21" height="61" rx="10.5" fill="#3E7D5E"/><g transform="translate(0 40)"><g transform="rotate(-4)"><g><rect x="-10.5" y="-10.5" width="21" height="46.5" rx="10.5" fill="#3E7D5E"/><g transform="translate(0 36)"><circle cy="4" r="9.5" fill="#B07A55"/></g></g></g></g></g></g></g><path d="M56 116 C56 104 66 98 80 98 L120 98 C134 98 144 104 144 116 L140 202 C140 206 137 208 133 208 L67 208 C63 208 60 206 60 202 Z" fill="#3E7D5E"/><path d="M92 98 L108 98 L104 208 L88 208 Z" fill="#FFFFFF"/><path d="M118 100 L80 170" stroke="#E8A0B4" stroke-width="6" stroke-linecap="round"/><rect x="62" y="160" width="38" height="25" rx="9" fill="#E8A0B4" transform="rotate(8 81 172)"/><g class="head"><rect x="91" y="88" width="18" height="24" rx="6" fill="#9A6744"/><circle cx="109" cy="50" r="35" fill="#1E1A17"/><circle cx="88" cy="42" r="24" fill="#1E1A17"/><circle cx="74" cy="56" r="12" fill="#1E1A17"/><circle cx="67" cy="66" r="8" fill="#B07A55"/><circle cx="133" cy="66" r="8" fill="#B07A55"/><circle cx="100" cy="64" r="33" fill="#B07A55"/><path d="M79.0 46.75 Q84.7 40.75 90.4 46.75" stroke="#1E1A17" stroke-width="3.8" fill="none" stroke-linecap="round"/><path d="M117.0 46.75 Q111.3 40.75 105.6 46.75" stroke="#1E1A17" stroke-width="3.8" fill="none" stroke-linecap="round"/><g class="eyes"><circle cx="84.7" cy="64" r="4.9399999999999995" fill="#1E1A17"/><circle cx="111.3" cy="64" r="4.9399999999999995" fill="#1E1A17"/></g><circle cx="78.05" cy="73.5" r="7.125" fill="#C9805E" opacity=".75"/><circle cx="117.95" cy="73.5" r="7.125" fill="#C9805E" opacity=".75"/><path d="M85.65 77.30000000000001 L110.35 79.2 Q105.6 95.35000000000001 97.05 92.5 Q88.5 89.65 85.65 77.30000000000001 Z" fill="#6B3A28"/><path d="M93.25 91.075 Q98.95 85.85000000000001 104.65 89.65 Q99.9 93.92500000000001 93.25 91.075 Z" fill="#E0846E"/></g><g transform="translate(136 112)"><g transform="rotate(-12)"><g class="y-arm"><rect x="-10.5" y="-10.5" width="21" height="61" rx="10.5" fill="#3E7D5E"/><g transform="translate(0 40)"><g transform="rotate(132)"><g><rect x="-10.5" y="-10.5" width="21" height="46.5" rx="10.5" fill="#3E7D5E"/><g transform="translate(0 36)"><g class="y-phone" transform="translate(0 2) rotate(-12)"><rect x="-11" y="-8" width="22" height="36" rx="5" fill="#E8A0B4"/><rect x="-8" y="-5" width="16" height="27" rx="3" fill="#2B2F3A"/><rect x="-6" y="-2.5" width="12" height="8" rx="2" fill="#2F6B4F" class="glow"/></g><ellipse cy="4" rx="10" ry="9.5" fill="#B07A55"/></g></g></g></g></g></g></g></g></g></g></g>
+  <g transform="translate(14 8)"><g class="branch"><path d="M-10 110 C30 90 70 70 150 50" stroke="#6B4A3A" stroke-width="7" fill="none" stroke-linecap="round"/><g transform="translate(40 70)"><circle r="9" fill="#E8A0B4"/><circle r="9" cx="7" cy="-6" fill="#E8A0B4"/><circle r="9" cx="12" cy="3" fill="#E8A0B4"/><circle r="9" cx="5" cy="10" fill="#E8A0B4"/><circle r="9" cx="-4" cy="6" fill="#E8A0B4"/><circle r="3.5" cx="4" cy="2" fill="#B86A82"/></g><g transform="translate(76 52)"><circle r="9" fill="#E8A0B4"/><circle r="9" cx="7" cy="-6" fill="#E8A0B4"/><circle r="9" cx="12" cy="3" fill="#E8A0B4"/><circle r="9" cx="5" cy="10" fill="#E8A0B4"/><circle r="9" cx="-4" cy="6" fill="#E8A0B4"/><circle r="3.5" cx="4" cy="2" fill="#B86A82"/></g><g transform="translate(108 40)"><circle r="9" fill="#E8A0B4"/><circle r="9" cx="7" cy="-6" fill="#E8A0B4"/><circle r="9" cx="12" cy="3" fill="#E8A0B4"/><circle r="9" cx="5" cy="10" fill="#E8A0B4"/><circle r="9" cx="-4" cy="6" fill="#E8A0B4"/><circle r="3.5" cx="4" cy="2" fill="#B86A82"/></g><g transform="translate(60 96)"><circle r="9" fill="#E8A0B4"/><circle r="9" cx="7" cy="-6" fill="#E8A0B4"/><circle r="9" cx="12" cy="3" fill="#E8A0B4"/><circle r="9" cx="5" cy="10" fill="#E8A0B4"/><circle r="9" cx="-4" cy="6" fill="#E8A0B4"/><circle r="3.5" cx="4" cy="2" fill="#B86A82"/></g><g transform="translate(130 62)"><circle r="9" fill="#E8A0B4"/><circle r="9" cx="7" cy="-6" fill="#E8A0B4"/><circle r="9" cx="12" cy="3" fill="#E8A0B4"/><circle r="9" cx="5" cy="10" fill="#E8A0B4"/><circle r="9" cx="-4" cy="6" fill="#E8A0B4"/><circle r="3.5" cx="4" cy="2" fill="#B86A82"/></g></g></g>
+  <g class="petals"><g transform="translate(70 30)"><path class="petal" style="animation-delay:0s;animation-duration:9s" d="M0 0 C4 -6 12 -4 10 3 C8 9 2 8 0 5 C-2 8 -8 9 -10 3 C-12 -4 -4 -6 0 0 Z" fill="#E8A0B4"/></g><g transform="translate(210 10)"><path class="petal" style="animation-delay:-3s;animation-duration:11s" d="M0 0 C4 -6 12 -4 10 3 C8 9 2 8 0 5 C-2 8 -8 9 -10 3 C-12 -4 -4 -6 0 0 Z" fill="#E8A0B4"/></g><g transform="translate(330 40)"><path class="petal" style="animation-delay:-6s;animation-duration:10s" d="M0 0 C4 -6 12 -4 10 3 C8 9 2 8 0 5 C-2 8 -8 9 -10 3 C-12 -4 -4 -6 0 0 Z" fill="#E8A0B4"/></g><g transform="translate(420 0)"><path class="petal" style="animation-delay:-1.5s;animation-duration:12s" d="M0 0 C4 -6 12 -4 10 3 C8 9 2 8 0 5 C-2 8 -8 9 -10 3 C-12 -4 -4 -6 0 0 Z" fill="#E8A0B4"/></g><g transform="translate(150 -10)"><path class="petal" style="animation-delay:-8s;animation-duration:13s" d="M0 0 C4 -6 12 -4 10 3 C8 9 2 8 0 5 C-2 8 -8 9 -10 3 C-12 -4 -4 -6 0 0 Z" fill="#E8A0B4"/></g><g transform="translate(480 60)"><path class="petal" style="animation-delay:-4.5s;animation-duration:9.5s" d="M0 0 C4 -6 12 -4 10 3 C8 9 2 8 0 5 C-2 8 -8 9 -10 3 C-12 -4 -4 -6 0 0 Z" fill="#E8A0B4"/></g></g>
+</svg>
+        <span class="vertical" aria-hidden="true">東京ハラールガイド</span>
+        <div class="sticker no" aria-hidden="true"><span class="k">豚骨</span> pork broth ✗</div>
+        <div class="sticker yes" aria-hidden="true"><span class="k">ハラール</span> halal ✓</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ticker" aria-hidden="true"><div class="track"><span class="x"><b>豚骨</b>pork broth ✗</span><i>·</i><span class="ok"><b>ハラール</b>halal ✓</span><i>·</i><span class="x"><b>ラード</b>lard ✗</span><i>·</i><span class="ok"><b>礼拝室</b>prayer room ✓</span><i>·</i><span class="x"><b>みりん</b>rice wine ✗</span><i>·</i><span class="ok"><b>モスク</b>mosque ✓</span><i>·</i><span class="x"><b>ゼラチン</b>gelatin ✗</span><i>·</i><span class="ok"><b>鶏肉</b>chicken ✓</span><i>·</i><span class="x"><b>酒</b>alcohol ✗</span><i>·</i><span class="ok"><b>魚</b>fish ✓</span><i>·</i><span class="x"><b>豚骨</b>pork broth ✗</span><i>·</i><span class="ok"><b>ハラール</b>halal ✓</span><i>·</i><span class="x"><b>ラード</b>lard ✗</span><i>·</i><span class="ok"><b>礼拝室</b>prayer room ✓</span><i>·</i><span class="x"><b>みりん</b>rice wine ✗</span><i>·</i><span class="ok"><b>モスク</b>mosque ✓</span><i>·</i><span class="x"><b>ゼラチン</b>gelatin ✗</span><i>·</i><span class="ok"><b>鶏肉</b>chicken ✓</span><i>·</i><span class="x"><b>酒</b>alcohol ✗</span><i>·</i><span class="ok"><b>魚</b>fish ✓</span><i>·</i></div></div>
+
+  <div class="proof">
+    <div class="wrap rv-s">
+      <div><b lang="ja">日本語</b><p>every Japanese word checked, so labels and menus are decoded for you</p></div>
+      <div><b>1 in 5</b><p>spots on a popular free halal map of Tokyo had closed when we checked it</p></div>
+      <div><b>3 levels</b><p>every restaurant labeled: certified, Muslim-owned, or pork-free only</p></div>
+    </div>
+  </div>
+
+  <section id="traps">
+    <div class="wrap">
+      <div class="section-head rv">
+        <p class="eyebrow">Why you need it <i lang="ja">罠</i></p>
+        <h2>Japan is welcoming. Its menus are tricky.</h2>
+        <p>Pork and alcohol hide in places you would never look. These are the words that catch first-time visitors.</p>
+      </div>
+      <div class="talk">
+        <div class="say yusuf"><svg class="face" aria-hidden="true"><use href="#say-yusuf-shock"/></svg><p><small>YUSUF</small>Wait… the ramen with the big pork-free sign still has tonkotsu?!</p></div>
+        <div class="say amira"><svg class="face" aria-hidden="true"><use href="#say-amira-wink"/></svg><p><small>AMIRA</small>That’s why we read the label first. Three words, and you’re safe.</p></div>
+      </div>
+      <div class="traps rv-s">
+        <article class="trap">
+          <span class="stamp" aria-hidden="true">注意</span>
+          <span class="k" lang="ja">豚骨</span>
+          <span class="read">tonkotsu</span>
+          <h3>Pork bone broth</h3>
+          <p>The base of many ramen shops. The ramen sign out front won't warn you.</p>
+        </article>
+        <article class="trap">
+          <span class="stamp" aria-hidden="true">注意</span>
+          <span class="k" lang="ja">みりん</span>
+          <span class="read">mirin</span>
+          <h3>Rice wine in the sauce</h3>
+          <p>Standard in Japanese sauces. That's why a "pork-free" menu isn't automatically halal.</p>
+        </article>
+        <article class="trap">
+          <span class="stamp" aria-hidden="true">注意</span>
+          <span class="k" lang="ja">ゼラチン</span>
+          <span class="read">zerachin</span>
+          <h3>Gelatin</h3>
+          <p>Hidden in desserts, jellies and some konbini snacks. The guide teaches you to spot it on the label.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="levels-band" id="levels">
+    <div class="wrap">
+      <div class="section-head rv">
+        <p class="eyebrow">How the guide sorts restaurants <i lang="ja">印</i></p>
+        <h2>Not every "halal" sign means the same thing.</h2>
+        <p>Free maps mix everything together. In Salam Tokyo, every address gets a clear label so you choose what fits your practice.</p>
+      </div>
+      <div class="levels rv-s">
+        <article class="level">
+          <span class="hanko h-cert" aria-hidden="true">認</span>
+          <span class="badge">Certified</span>
+          <h3>Halal certified</h3>
+          <p>Certified by a recognized body. Wagyu yakiniku, ramen and even sushi, prepared halal.</p>
+        </article>
+        <article class="level">
+          <span class="hanko h-owned" aria-hidden="true">信</span>
+          <span class="badge">Muslim-owned</span>
+          <h3>Run by Muslims</h3>
+          <p>Turkish, Pakistani, Egyptian, Indonesian and more. Often with a small prayer corner inside.</p>
+        </article>
+        <article class="level">
+          <span class="hanko h-free" aria-hidden="true">代</span>
+          <span class="badge">Pork-free</span>
+          <h3>Backup options</h3>
+          <p>Vegan or pork-free places for when nothing else is nearby. Clearly marked as not halal.</p>
+        </article>
+      </div>
+      <div class="callout rv">
+        <b>23/116</b>
+        <p>We went through a halal map of Tokyo that gets shared among travelers. 23 of its 116 places had closed. That's why every address in the guide is checked and dated.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="inside">
+    <div class="wrap">
+      <div class="section-head rv">
+        <p class="eyebrow">What's inside <i lang="ja">目次</i></p>
+        <h2>One guide, from the airport to Jumu'ah.</h2>
+        <p>10 chapters, each built around one result. 46 pages, laid out for your phone.</p>
+      </div>
+      <div class="talk">
+        <div class="say amira"><svg class="face" aria-hidden="true"><use href="#say-amira-happy"/></svg><p><small>AMIRA</small>Chapter 3 is my favourite: all five prayers on time, even on a full sightseeing day.</p></div>
+      </div>
+      <div class="inside-grid rv-s">
+        <article class="chapter"><span class="n" aria-hidden="true">01</span><div><p class="topic">Why Tokyo is Muslim-friendly</p><h3>Pray on time, eat halal, see everything</h3></div></article>
+        <article class="chapter"><span class="n" aria-hidden="true">02</span><div><p class="topic">Before you go</p><h3>Get trip-ready in one evening</h3></div></article>
+        <article class="chapter"><span class="n" aria-hidden="true">03</span><div><p class="topic">Praying in Tokyo</p><h3>Pray all five prayers on time, even on a full sightseeing day</h3></div></article>
+        <article class="chapter"><span class="n" aria-hidden="true">04</span><div><p class="topic">Eating halal</p><h3>Eat halal every day and read any label with 6 kanji</h3></div></article>
+        <article class="chapter"><span class="n" aria-hidden="true">05</span><div><p class="topic">Living like a local</p><h3>Get around Tokyo with one card and one app</h3></div></article>
+        <article class="chapter"><span class="n" aria-hidden="true">06</span><div><p class="topic">Japanese people &amp; etiquette</p><h3>Earn smiles everywhere with 5 phrases and a few quiet habits</h3></div></article>
+        <article class="chapter"><span class="n" aria-hidden="true">07</span><div><p class="topic">For Muslim women</p><h3>Wear your hijab in Tokyo with total confidence</h3></div></article>
+        <article class="chapter"><span class="n" aria-hidden="true">08</span><div><p class="topic">Day trips &amp; anime spots</p><h3>Escape Tokyo for a day on a ¥1,000–1,640 pass</h3><span class="premium-note">Preview page · 3 full day trips in Premium</span></div></article>
+        <article class="chapter"><span class="n" aria-hidden="true">09</span><div><p class="topic">Safety</p><h3>Stay safe day and night with four simple habits</h3></div></article>
+        <article class="chapter"><span class="n" aria-hidden="true">10</span><div><p class="topic">Souvenirs &amp; shopping</p><h3>Bring home halal-safe snacks without guessing on labels</h3></div></article>
+        <article class="chapter"><span class="n" aria-hidden="true">A</span><div><h3>Survival Japanese</h3><p>The phrases to show staff: pork, alcohol, halal, a place to pray.</p></div></article>
+        <article class="chapter"><span class="n" aria-hidden="true">B</span><div><h3>Pre-departure checklist</h3><p>Tick it off the week before you fly.</p></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="preview-band" id="preview">
+    <div class="wrap">
+      <div class="section-head rv">
+        <p class="eyebrow">Look inside <i lang="ja">頁</i></p>
+        <h2>Real pages from the guide.</h2>
+        <p>Yusuf and Amira open every chapter, then you get the practical answer: where, how much, how. Tap a page to read it.</p>
+      </div>
+      <div class="pages" role="list">
+
+        <button class="thumb" type="button" role="listitem" aria-label="Open the cover"><div class="frame"><div class="pg" style="background:#EAF2EC">
+          <svg width="559" height="380" viewBox="0 0 559 380" style="position:absolute;left:0;bottom:0" aria-hidden="true"><g fill="#CFE3D6"><rect x="0" y="190" width="70" height="190"/><rect x="64" y="140" width="62" height="240"/><rect x="120" y="215" width="54" height="165"/><rect x="390" y="160" width="64" height="220"/><rect x="448" y="205" width="50" height="175"/><rect x="492" y="120" width="70" height="260"/></g><g fill="#E8A0B4"><path d="M268 380 L294 380 L284 200 L281 70 L278 200 Z"/><rect x="258" y="270" width="48" height="9"/><rect x="266" y="195" width="30" height="8"/><path d="M240 380 L266 290 L273 290 L254 380 Z"/><path d="M322 380 L296 290 L289 290 L308 380 Z"/></g><rect x="0" y="350" width="559" height="30" fill="#B9D3C2"/><use href="#yusuf" x="120" y="152" width="104" height="208"/><use href="#amira" x="330" y="152" width="104" height="208"/></svg>
+          <div style="position:absolute;left:44px;right:44px;top:54px;display:grid;gap:14px;justify-items:start"><span style="font-size:11.5px;font-weight:800;letter-spacing:.16em;color:#fff;background:#2F6B4F;border-radius:999px;padding:6px 12px">FOR MUSLIM TRAVELERS · FIRST TRIP TO TOKYO</span><h2 style="font-size:92px;line-height:.9">Salam<br>Tokyo</h2><span lang="ar" dir="rtl" style="font-family:var(--ar);font-weight:600;font-size:22px;color:#2F6B4F">سلام طوكيو</span><p style="max-width:400px;font-size:17px;line-height:1.45;color:#4E5A53"><b style="color:#1F2A24">How to pray on time and eat halal every day in Tokyo, without wasting hours of your trip searching for where.</b></p></div>
+          <div style="position:absolute;left:0;right:0;bottom:0;height:44px;background:#2F6B4F;display:flex;justify-content:space-between;align-items:center;padding:0 44px;font-size:12.5px;font-weight:700;color:#fff"><span>By Tabibito</span><span>2026 edition · checked Nov. 2026</span></div>
+        </div></div><span>Cover</span></button>
+
+        <button class="thumb" type="button" role="listitem" aria-label="Open the contents page"><div class="frame"><div class="pg">
+          <div class="rh"><span>SALAM TOKYO</span><span>CONTENTS</span></div>
+          <div class="toc"><h2>What's inside</h2>
+            <div><b>·</b><span>Welcome to Salam Tokyo</span><em>3</em></div><div><b>1</b><span>Why Tokyo is Muslim-friendly<small>Pray on time, eat halal, see everything</small></span><em>5</em></div><div><b>2</b><span>Before you go<small>Get trip-ready in one evening</small></span><em>8</em></div><div><b>3</b><span>Praying in Tokyo<small>Pray all five prayers on time, even on a full sightseeing day</small></span><em>13</em></div><div><b>4</b><span>Eating halal<small>Eat halal every day and read any label with 6 kanji</small></span><em>20</em></div><div><b>5</b><span>Living like a local<small>Get around Tokyo with one card and one app</small></span><em>26</em></div><div><b>6</b><span>Japanese people &amp; etiquette<small>Earn smiles everywhere with 5 phrases and a few quiet habits</small></span><em>29</em></div><div><b>7</b><span>For Muslim women<small>Wear your hijab in Tokyo with total confidence</small></span><em>33</em></div><div><b>8</b><span>Day trips &amp; anime spots<small>Escape Tokyo for a day on a ¥1,000–1,640 pass</small></span><em>36</em></div><div><b>9</b><span>Safety<small>Stay safe day and night with four simple habits</small></span><em>38</em></div><div><b>10</b><span>Souvenirs &amp; shopping<small>Bring home halal-safe snacks without guessing on labels</small></span><em>41</em></div><div><b>·</b><span>Now go explore!</span><em>44</em></div><div><b>A</b><span>Survival Japanese</span><em>45</em></div><div><b>B</b><span>Pre-departure checklist</span><em>46</em></div>
+          </div>
+          <div class="folio"><i>2</i></div>
+        </div></div><span>Contents</span></button>
+
+        <button class="thumb" type="button" role="listitem" aria-label="Open the chapter 2 opening page"><div class="frame"><div class="pg">
+          <div style="position:absolute;left:0;right:0;top:0;height:168px;background:#2F6B4F"></div>
+          <svg width="559" height="168" viewBox="0 0 559 168" style="position:absolute;left:0;top:0" aria-hidden="true"><circle cx="519" cy="30" r="70" fill="#E8A0B4" fill-opacity=".25"/><circle cx="449" cy="150" r="34" fill="#E8A0B4" fill-opacity=".18"/></svg>
+          <div style="position:absolute;left:40px;right:40px;top:34px;display:grid;gap:6px"><span style="font-size:11px;font-weight:800;letter-spacing:.16em;color:#E8A0B4">CHAPTER 2 · BEFORE YOU GO</span><h2 style="font-size:30px;line-height:1.05;max-width:400px;color:#fff">Get trip-ready in one evening</h2></div>
+          <span aria-hidden="true" style="position:absolute;right:40px;top:54px;font-family:var(--display);font-weight:700;font-size:86px;line-height:1;color:#fff;opacity:.22">02</span>
+          <div style="position:absolute;left:40px;top:186px;width:479px;height:290px;border-radius:22px;overflow:hidden">
+            <svg width="479" height="290" viewBox="0 0 479 290" aria-hidden="true"><rect width="479" height="290" fill="#F3EDE3"/><rect width="479" height="70" fill="#E7DCCB"/><rect x="150" y="96" width="180" height="34" rx="8" fill="#2F6B4F"/><text x="240" y="118" text-anchor="middle" font-family="Nunito, sans-serif" font-weight="800" font-size="13" fill="#fff">IMMIGRATION · 入国審査</text><rect x="150" y="150" width="80" height="112" rx="8" fill="#fff" stroke="#D8CCBA" stroke-width="2"/><rect x="160" y="160" width="60" height="40" rx="4" fill="#CFE3D6"/><rect x="250" y="150" width="80" height="112" rx="8" fill="#fff" stroke="#D8CCBA" stroke-width="2"/><rect x="260" y="160" width="60" height="40" rx="4" fill="#CFE3D6"/><g transform="translate(205 214)"><rect width="30" height="40" rx="4" fill="#7A2E3B"/><circle cx="15" cy="17" r="7" fill="none" stroke="#F2C14E" stroke-width="2"/></g><rect y="262" width="479" height="28" fill="#E3D2BD"/><use href="#yusuf" x="34" y="88" width="100" height="200"/><use href="#amira" x="345" y="88" width="100" height="200"/></svg>
+            <div class="bubble" style="left:12px;background:#fff;border-radius:16px 16px 16px 4px"><small style="color:#A23D5B">YUSUF</small>Visa? What visa?!</div>
+            <div class="bubble" style="right:12px;background:#2F6B4F;color:#fff;border-radius:16px 16px 4px 16px"><small style="color:#CFE3D6">AMIRA</small>Checked it a month ago. And my eSIM is already installed.</div>
+          </div>
+          <div style="position:absolute;left:40px;right:40px;top:490px;background:#fff;border:2px solid #E8A0B4;border-radius:18px;padding:12px 16px;display:grid;gap:4px"><span style="font-family:var(--display);font-weight:600;font-size:14px;color:#A23D5B">In short</span><span style="font-size:15px;line-height:1.5">Check your visa first, avoid the rainy season if you can, bring a no-fee card, and install an eSIM before you fly. Ten minutes of prep, zero stress on arrival.</span></div>
+          <div style="position:absolute;left:40px;right:40px;top:648px;display:grid;gap:8px"><span style="font-size:10.5px;font-weight:800;letter-spacing:.14em;color:#4E5A53">IN THIS CHAPTER</span><div style="display:flex;flex-wrap:wrap;gap:6px;font-size:12.5px;font-weight:700;color:#2F6B4F"><span style="background:#EAF2EC;border-radius:999px;padding:5px 11px">Visa: do you need one?</span><span style="background:#EAF2EC;border-radius:999px;padding:5px 11px">When to go</span><span style="background:#EAF2EC;border-radius:999px;padding:5px 11px">Budget</span></div></div>
+          <div class="folio"><i>8</i></div>
+        </div></div><span>Chapter opening</span></button>
+
+        <button class="thumb" type="button" role="listitem" aria-label="Open the prayer map page"><div class="frame"><div class="pg">
+          <div class="rh"><span>SALAM TOKYO</span><span>3 · PRAYING IN TOKYO</span></div>
+          <div style="position:absolute;left:40px;right:40px;top:64px">
+            <h3 style="margin:8px 0 10px;font-weight:600;font-size:19px;color:#2F6B4F">Everything on one map</h3>
+            <svg width="479" height="400" viewBox="0 0 479 400" aria-hidden="true" font-family="Nunito, sans-serif" font-weight="700" font-size="10.5"><rect width="479" height="400" rx="20" fill="#F4F8F5"/><path d="M150 70 Q245 52 330 92 Q368 120 360 220 Q352 300 290 338 Q210 360 150 306 Q110 260 118 190 Q118 110 150 70 Z" fill="none" stroke="#9BC995" stroke-width="8" stroke-linejoin="round"/><text x="240" y="205" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="600" font-size="13" fill="#7DA88A">JR Yamanote Line</text><g fill="#fff" stroke="#5E8C6E" stroke-width="2.5"><circle cx="140" cy="92" r="5"/><circle cx="196" cy="74" r="5"/><circle cx="330" cy="104" r="5"/><circle cx="342" cy="128" r="5"/><circle cx="350" cy="160" r="5"/><circle cx="356" cy="214" r="5"/><circle cx="340" cy="262" r="5"/><circle cx="288" cy="330" r="5"/><circle cx="148" cy="300" r="5"/><circle cx="128" cy="252" r="5"/><circle cx="122" cy="196" r="5"/><circle cx="126" cy="160" r="5"/></g><g fill="#4E5A53"><text x="130" y="82" text-anchor="end">Ikebukuro</text><text x="196" y="94" text-anchor="middle">Otsuka</text><text x="320" y="100" text-anchor="end">Ueno</text><text x="354" y="132">Okachimachi</text><text x="362" y="164">Akihabara</text><text x="368" y="218">Tokyo</text><text x="352" y="268">Shimbashi</text><text x="298" y="344">Shinagawa</text><text x="138" y="314" text-anchor="end">Shibuya</text><text x="118" y="256" text-anchor="end">Harajuku</text><text x="112" y="200" text-anchor="end">Shinjuku</text><text x="116" y="164" text-anchor="end">Shin-Okubo</text><text x="424" y="104" text-anchor="middle">Asakusa</text><text x="52" y="286" text-anchor="middle">Yoyogi-Uehara</text><text x="237" y="304" text-anchor="middle">Roppongi</text><text x="300" y="246" text-anchor="end">Ginza</text></g><ellipse cx="346" cy="134" rx="36" ry="22" fill="#E8A0B4" fill-opacity=".25" stroke="#E8A0B4" stroke-width="2" stroke-dasharray="4 3"/><g fill="#2F6B4F"><use href="#pin" x="40" y="228" width="24" height="34"/><use href="#pin" x="330" y="92" width="24" height="34"/><use href="#pin" x="412" y="48" width="24" height="34"/><use href="#pin" x="184" y="38" width="24" height="34"/><use href="#pin" x="114" y="124" width="24" height="34"/></g><g fill="#C2577A"><use href="#pin" x="144" y="266" width="24" height="34"/><use href="#pin" x="212" y="250" width="24" height="34"/><use href="#pin" x="238" y="250" width="24" height="34"/><use href="#pin" x="306" y="202" width="24" height="34"/><use href="#pin" x="344" y="178" width="24" height="34"/></g><g fill="#fff" font-family="Fredoka, sans-serif" font-weight="600" font-size="12" text-anchor="middle"><text x="52" y="244">1</text><text x="342" y="108">2</text><text x="424" y="64">3</text><text x="196" y="54">4</text><text x="126" y="140">5</text><text x="156" y="282">a</text><text x="224" y="266">b</text><text x="250" y="266">c</text><text x="318" y="218">d</text><text x="356" y="194">e</text></g><g fill="#4E5A53" font-weight="800" font-size="10"><text x="20" y="384">↓ Haneda Airport (south)</text><text x="459" y="384" text-anchor="end">Narita Airport (east) →</text><text x="20" y="24">Schematic map · not to scale</text></g></svg>
+            <div class="leg"><div><b style="color:#2F6B4F">Mosques</b><p><i style="background:#2F6B4F">1</i>Tokyo Camii (Yoyogi-Uehara)</p><p><i style="background:#2F6B4F">2</i>Masjid Assalam (Okachimachi)</p><p><i style="background:#2F6B4F">3</i>Asakusa Mosque</p><p><i style="background:#2F6B4F">4</i>Otsuka Mosque</p><p><i style="background:#2F6B4F">5</i>Masjid Shin-Okubo</p></div><div><b style="color:#A23D5B">Prayer rooms</b><p><i style="background:#C2577A">a</i>Shibuya PARCO, 5F</p><p><i style="background:#C2577A">b</i>Tokyo Midtown (Roppongi)</p><p><i style="background:#C2577A">c</i>Azabudai Hills</p><p><i style="background:#C2577A">d</i>Matsuya Ginza</p><p><i style="background:#C2577A">e</i>Tokyo Station</p></div></div>
+            <p style="margin-top:6px;font-size:11.5px;line-height:1.4;color:#4E5A53">Pink dotted circle: the Ueno–Okachimachi halal hub (Chapter 4). Airport prayer rooms: Haneda T2 &amp; T3, Narita T1–T3.</p>
+          </div>
+          <div class="folio"><i>17</i></div>
+        </div></div><span>Prayer map</span></button>
+
+        <button class="thumb" type="button" role="listitem" aria-label="Open the Survival Japanese page"><div class="frame"><div class="pg">
+          <div class="rh"><span>SALAM TOKYO</span><span>APPENDIX A</span></div>
+          <h2 style="position:absolute;left:40px;right:40px;top:62px;font-size:32px">Appendix A · Survival Japanese</h2>
+          <div style="position:absolute;left:40px;right:40px;top:116px"><table><colgroup><col style="width:30%"><col style="width:38%"><col style="width:32%"></colgroup><thead><tr><th>Situation</th><th>Japanese</th><th>Say it</th></tr></thead><tbody>
+            <tr><td>Hello</td><td lang="ja">こんにちは</td><td>konnichiwa</td></tr>
+            <tr><td>Thank you</td><td lang="ja">ありがとうございます</td><td>arigatō gozaimasu</td></tr>
+            <tr><td>Excuse me / sorry</td><td lang="ja">すみません</td><td>sumimasen</td></tr>
+            <tr><td>Is there pork or alcohol in this?</td><td lang="ja">この中に豚肉かお酒は入っていますか？</td><td>kono naka ni butaniku ka osake wa haitte imasu ka?</td></tr>
+            <tr><td>I can't eat pork or alcohol</td><td lang="ja">豚肉とお酒は食べられません</td><td>butaniku to osake wa taberaremasen</td></tr>
+            <tr><td>What meat is this?</td><td lang="ja">これは何の肉ですか？</td><td>kore wa nan no niku desu ka?</td></tr>
+            <tr><td>Is this halal?</td><td lang="ja">ハラールですか？</td><td>hārūru desu ka?</td></tr>
+            <tr><td>Is there a place where I can pray?</td><td lang="ja">お祈りできる場所はありますか？</td><td>oinori dekiru basho wa arimasu ka?</td></tr>
+            <tr><td>Where is the toilet?</td><td lang="ja">トイレはどこですか？</td><td>toire wa doko desu ka?</td></tr>
+            <tr><td>Do you have an English menu?</td><td lang="ja">英語のメニューはありますか？</td><td>eigo no menyū wa arimasu ka?</td></tr>
+            <tr><td>Slowly, please</td><td lang="ja">ゆっくりお願いします</td><td>yukkuri onegaishimasu</td></tr>
+            <tr><td>Help!</td><td lang="ja">助けて！</td><td>tasukete!</td></tr>
+          </tbody></table></div>
+          <div class="folio"><i>45</i></div>
+        </div></div><span>Survival Japanese</span></button>
+
+        <button class="thumb" type="button" role="listitem" aria-label="Open the Premium Day Trips cover"><div class="frame"><div class="pg" style="background:#2F6B4F">
+          <svg width="559" height="794" viewBox="0 0 559 794" style="position:absolute;left:0;top:0" aria-hidden="true"><circle cx="480" cy="120" r="140" fill="#E8A0B4" fill-opacity=".22"/><circle cx="60" cy="560" r="90" fill="#E8A0B4" fill-opacity=".15"/><path d="M0 640 L120 520 L210 600 L320 470 L440 590 L559 500 L559 794 L0 794 Z" fill="#3E7D5E"/><path d="M0 700 Q280 640 559 700 L559 794 L0 794 Z" fill="#7FB3D5"/><use href="#yusuf" x="150" y="420" width="124" height="248"/><use href="#amira" x="290" y="420" width="124" height="248"/></svg>
+          <div style="position:absolute;left:44px;right:44px;top:54px;display:grid;gap:12px;justify-items:start"><span style="font-size:11.5px;font-weight:800;letter-spacing:.16em;color:#2F6B4F;background:#E8A0B4;border-radius:999px;padding:6px 12px">SALAM TOKYO PREMIUM</span><h2 style="font-size:64px;line-height:.95;color:#fff">Day Trips<br>Insider Edition</h2><p style="max-width:420px;font-size:16px;line-height:1.45;color:#E6F0EA"><b style="color:#fff">How to enjoy 3 full days out of Tokyo, praying on time and eating safe, without planning a thing.</b><br>Kamakura &amp; Enoshima · Kawagoe · Okutama, hour by hour.</p></div>
+        </div></div><span>Premium: Day Trips</span></button>
+
+      </div>
+      <p class="swipe">Swipe for more pages →</p>
+      <div class="ctas" style="margin-top:22px"><a class="btn btn-sakura" href="#pricing">Get the full guide · launch special €15 <span class="arr" aria-hidden="true">→</span></a></div>
+    </div>
+  </section>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Page preview">
+    <button class="btn btn-ghost btn-small close" type="button">Close ✕</button>
+    <div class="box"></div>
+  </dialog>
+
+  <section class="story levels-band" id="story">
+    <div class="wrap">
+      <aside class="story-card rv">
+        <span class="seal" aria-hidden="true">旅人</span>
+        <p class="eyebrow" style="color:var(--sakura)">The author</p>
+        <h3>Written by Tabibito</h3>
+        <ul>
+          <li>Lived in Tokyo, prayed there every day</li>
+          <li>Speaks Japanese fluently (almost)</li>
+          <li>Master's degree in international tourism, Sorbonne</li>
+          <li>Thesis on anime tourism in Japan, centered on the film <i>Your Name</i></li>
+        </ul>
+      </aside>
+      <div class="story-text">
+        <p class="eyebrow">Why I wrote it <i lang="ja">話</i></p>
+        <h2 style="font-size:clamp(30px,4vw,46px)">Tokyo made it easier to be Muslim than I expected.</h2>
+        <p>I lived in Tokyo for three months, around ten times longer than a typical trip, and barely missed a prayer. There are halal spots all over the city, prayer rooms in shopping malls, and most halal restaurants have a small prayer corner. Praying there was easier than in Paris or New York.</p>
+        <blockquote class="rv">One day in Kamakura I prayed in a car park, next to a Mercedes. The family it belonged to came back, waited quietly until I finished, then drove off.</blockquote>
+        <p>The hard part was knowing where to look. Good addresses were spread across Instagram posts, outdated maps and word of mouth at Friday prayer. I put everything I wish I'd had on day one into one guide.</p>
+        <p>Japan isn't just a trip for me. I studied international tourism at the Sorbonne and wrote my master's thesis on anime tourism in Japan, looking at how the film <i>Your Name</i> sent fans to the real places it shows. That's why the guide also covers the anime spots worth the detour.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="pricing-band" id="pricing">
+    <div class="wrap">
+      <div class="section-head rv">
+        <p class="eyebrow">Get the guide <i lang="ja">料金</i></p>
+        <h2>Pick your version.</h2>
+        <p>Launch special for the first week: save €4 on the Guide and €6 on Premium. Instant download after payment, on your phone, tablet or laptop.</p>
+      </div>
+      <div class="talk">
+        <div class="say yusuf"><svg class="face" aria-hidden="true"><use href="#say-yusuf-relief"/></svg><p><small>YUSUF</small>Premium has the day trips and the halal map. I’m not planning anything myself this time.</p></div>
+      </div>
+      <div class="plans rv-s">
+        <article class="plan">
+          <span class="deal">Launch special · save €4</span>
+          <h3>Guide</h3>
+          <div class="price"><b>€15</b><span><s>€19</s> after launch week</span></div>
+          <ul>
+            <li>The full Salam Tokyo guide (PDF)</li>
+            <li>Restaurants sorted by level, area and budget</li>
+            <li>Mosques and prayer rooms, airports included</li>
+            <li>Konbini and food label survival chapter</li>
+          </ul>
+          <a class="btn btn-ghost buy payhip-buy-button" href="https://payhip.com/b/5miYp" data-product="5miYp" data-theme="none" data-plan="guide">Buy the guide · €15 <span class="arr" aria-hidden="true">→</span></a>
+        </article>
+        <article class="plan featured">
+          <span class="tag">Most complete</span>
+          <span class="deal">Launch special · save €6</span>
+          <h3>Premium</h3>
+          <div class="price"><b>€19</b><span><s>€25</s> after launch week</span></div>
+          <div class="bonus-covers" role="group" aria-label="Premium bonus covers"><button class="thumb" type="button" aria-label="Open the cover: Day Trips"><div class="frame"><div class="pg" style="background:#2F6B4F">
+          <svg width="559" height="794" viewBox="0 0 559 794" style="position:absolute;left:0;top:0" aria-hidden="true"><circle cx="480" cy="120" r="140" fill="#E8A0B4" fill-opacity=".22"/><circle cx="60" cy="560" r="90" fill="#E8A0B4" fill-opacity=".15"/><path d="M0 640 L120 520 L210 600 L320 470 L440 590 L559 500 L559 794 L0 794 Z" fill="#3E7D5E"/><path d="M0 700 Q280 640 559 700 L559 794 L0 794 Z" fill="#7FB3D5"/><use href="#yusuf" x="150" y="420" width="124" height="248"/><use href="#amira" x="290" y="420" width="124" height="248"/></svg>
+          <div style="position:absolute;left:44px;right:44px;top:54px;display:grid;gap:12px;justify-items:start"><span style="font-size:11.5px;font-weight:800;letter-spacing:.16em;color:#2F6B4F;background:#E8A0B4;border-radius:999px;padding:6px 12px">SALAM TOKYO PREMIUM</span><h2 style="font-size:64px;line-height:.95;color:#fff">Day Trips<br>Insider Edition</h2><p style="max-width:420px;font-size:16px;line-height:1.45;color:#E6F0EA"><b style="color:#fff">How to enjoy 3 full days out of Tokyo, praying on time and eating safe, without planning a thing.</b><br>Kamakura &amp; Enoshima · Kawagoe · Okutama, hour by hour.</p></div>
+        </div></div></button><button class="thumb" type="button" aria-label="Open the cover: Tokyo in 3, 5 or 7 days"><div class="frame"><div class="pg" style="background:#2F6B4F"><svg width="559" height="794" viewBox="0 0 559 794" style="position:absolute;left:0;top:0" aria-hidden="true"><circle cx="480" cy="120" r="140" fill="#E8A0B4" fill-opacity=".22"/><circle cx="60" cy="560" r="90" fill="#E8A0B4" fill-opacity=".15"/><g fill="#3E7D5E"><rect x="0" y="560" width="70" height="234"/><rect x="64" y="510" width="62" height="284"/><rect x="120" y="585" width="54" height="209"/><rect x="390" y="530" width="64" height="264"/><rect x="448" y="575" width="50" height="219"/><rect x="492" y="490" width="70" height="304"/></g><g fill="#E8A0B4"><path d="M268 794 L294 794 L284 610 L281 470 L278 610 Z"/><rect x="258" y="684" width="48" height="9"/><rect x="266" y="606" width="30" height="8"/><path d="M240 794 L266 704 L273 704 L254 794 Z"/><path d="M322 794 L296 704 L289 704 L308 794 Z"/></g><rect x="0" y="764" width="559" height="30" fill="#24563F"/><use href="#yusuf" x="120" y="546" width="104" height="208"/><use href="#amira" x="330" y="546" width="104" height="208"/></svg><div style="position:absolute;left:44px;right:44px;top:54px;display:grid;gap:12px;justify-items:start"><span style="font-size:11.5px;font-weight:800;letter-spacing:.16em;color:#2F6B4F;background:#E8A0B4;border-radius:999px;padding:6px 12px">SALAM TOKYO PREMIUM</span><h2 style="font-size:60px;line-height:.95;color:#fff">Tokyo in<br>3, 5 or 7 days</h2><p style="max-width:440px;font-size:16px;line-height:1.45;color:#E6F0EA"><b style="color:#fff">How to see the best of Tokyo in 3, 5 or 7 days, praying on time and eating halal, without planning a thing.</b></p></div></div></div></button><button class="thumb" type="button" aria-label="Open the cover: The Halal Map"><div class="frame"><div class="pg" style="background:#FBF6EE"><svg width="559" height="794" viewBox="0 0 559 794" style="position:absolute;left:0;top:0" aria-hidden="true"><rect x="0" y="360" width="559" height="434" fill="#EAF2EC"/><path d="M-10 520 Q140 470 260 520 T570 500" stroke="#BFD9E8" stroke-width="26" fill="none"/><g stroke="#FFFFFF" stroke-width="9" fill="none"><path d="M0 420 L559 640"/><path d="M80 794 L300 380"/><path d="M559 430 L200 794"/></g><path d="M170 410 Q300 380 390 440 Q450 500 420 600 Q380 700 270 710 Q160 700 140 600 Q120 480 170 410 Z" stroke="#9BC995" stroke-width="8" fill="none"/><g fill="#2F6B4F"><use href="#pin" x="116" y="430" width="28" height="40"/></g><circle cx="130" cy="444" r="5" fill="#fff"/><g fill="#C2577A"><use href="#pin" x="236" y="390" width="28" height="40"/></g><circle cx="250" cy="404" r="5" fill="#fff"/><g fill="#C2577A"><use href="#pin" x="346" y="460" width="28" height="40"/></g><circle cx="360" cy="474" r="5" fill="#fff"/><g fill="#2F9C9C"><use href="#pin" x="416" y="380" width="28" height="40"/></g><circle cx="430" cy="394" r="5" fill="#fff"/><g fill="#C2577A"><use href="#pin" x="176" y="550" width="28" height="40"/></g><circle cx="190" cy="564" r="5" fill="#fff"/><g fill="#E59B3A"><use href="#pin" x="286" y="520" width="28" height="40"/></g><circle cx="300" cy="534" r="5" fill="#fff"/><g fill="#2F6B4F"><use href="#pin" x="396" y="580" width="28" height="40"/></g><circle cx="410" cy="594" r="5" fill="#fff"/><g fill="#C2577A"><use href="#pin" x="96" y="620" width="28" height="40"/></g><circle cx="110" cy="634" r="5" fill="#fff"/><g fill="#2F9C9C"><use href="#pin" x="256" y="640" width="28" height="40"/></g><circle cx="270" cy="654" r="5" fill="#fff"/><g fill="#C2577A"><use href="#pin" x="456" y="660" width="28" height="40"/></g><circle cx="470" cy="674" r="5" fill="#fff"/></svg><div style="position:absolute;left:44px;right:44px;top:54px;display:grid;gap:12px;justify-items:start"><span style="font-size:11.5px;font-weight:800;letter-spacing:.16em;color:#FFFFFF;background:#2F6B4F;border-radius:999px;padding:6px 12px">SALAM TOKYO PREMIUM</span><h2 style="font-size:60px;line-height:.95;color:#1F2A24">The Halal<br>Map</h2><p style="max-width:440px;font-size:16px;line-height:1.45;color:#4E5A53"><b style="color:#1F2A24">Every halal spot you saved on Instagram and TikTok, plus every mosque and prayer room, on one map.</b><br>65 places, right inside Google Maps on your phone.</p></div></div></div></button><button class="thumb" type="button" aria-label="Open the cover: Label Decoder"><div class="frame"><div class="pg" style="background:#FBE6EC"><svg width="559" height="794" viewBox="0 0 559 794" style="position:absolute;left:0;top:0" aria-hidden="true"><circle cx="470" cy="110" r="130" fill="#E8A0B4" fill-opacity=".35"/><circle cx="80" cy="700" r="120" fill="#E8A0B4" fill-opacity=".3"/></svg><div style="position:absolute;left:44px;right:44px;top:54px;display:grid;gap:12px;justify-items:start"><span style="font-size:11.5px;font-weight:800;letter-spacing:.16em;color:#FFFFFF;background:#9A3D5A;border-radius:999px;padding:6px 12px">SALAM TOKYO PREMIUM</span><h2 style="font-size:60px;line-height:.95;color:#1F2A24">Label<br>Decoder</h2><p style="max-width:440px;font-size:16px;line-height:1.45;color:#4E5A53"><b style="color:#1F2A24">Read any food label in Japan in seconds: pork, lard, gelatin and alcohol, spotted at a glance.</b><br>Plus a lock-screen wallpaper for the konbini.</p></div><div style="position:absolute;left:60px;top:450px;transform:rotate(-6deg);background:#fff;border-radius:16px;padding:10px 16px;box-shadow:0 8px 18px rgba(31,42,36,.14);display:flex;align-items:center;gap:10px"><span lang="ja" style="font-family:var(--jp);font-weight:700;font-size:34px;color:#C8372D">豚</span><span style="font-weight:800;font-size:15px;color:#1F2A24">pork</span></div><div style="position:absolute;left:300px;top:470px;transform:rotate(5deg);background:#fff;border-radius:16px;padding:10px 16px;box-shadow:0 8px 18px rgba(31,42,36,.14);display:flex;align-items:center;gap:10px"><span lang="ja" style="font-family:var(--jp);font-weight:700;font-size:34px;color:#C8372D">ラード</span><span style="font-weight:800;font-size:15px;color:#1F2A24">lard</span></div><div style="position:absolute;left:90px;top:580px;transform:rotate(4deg);background:#fff;border-radius:16px;padding:10px 16px;box-shadow:0 8px 18px rgba(31,42,36,.14);display:flex;align-items:center;gap:10px"><span lang="ja" style="font-family:var(--jp);font-weight:700;font-size:34px;color:#C8372D">ゼラチン</span><span style="font-weight:800;font-size:15px;color:#1F2A24">gelatin</span></div><div style="position:absolute;left:330px;top:610px;transform:rotate(-5deg);background:#fff;border-radius:16px;padding:10px 16px;box-shadow:0 8px 18px rgba(31,42,36,.14);display:flex;align-items:center;gap:10px"><span lang="ja" style="font-family:var(--jp);font-weight:700;font-size:34px;color:#C8372D">酒</span><span style="font-weight:800;font-size:15px;color:#1F2A24">alcohol</span></div></div></div></button><button class="thumb" type="button" aria-label="Open the cover: Phrase Cards"><div class="frame"><div class="pg" style="background:#EAF2EC"><svg width="559" height="794" viewBox="0 0 559 794" style="position:absolute;left:0;top:0" aria-hidden="true"><circle cx="480" cy="120" r="130" fill="#CFE3D6"/><circle cx="60" cy="720" r="110" fill="#CFE3D6"/></svg><div style="position:absolute;left:44px;right:44px;top:54px;display:grid;gap:12px;justify-items:start"><span style="font-size:11.5px;font-weight:800;letter-spacing:.16em;color:#2F6B4F;background:#E8A0B4;border-radius:999px;padding:6px 12px">SALAM TOKYO PREMIUM</span><h2 style="font-size:60px;line-height:.95;color:#1F2A24">Phrase<br>Cards</h2><p style="max-width:440px;font-size:16px;line-height:1.45;color:#4E5A53"><b style="color:#1F2A24">14 cards in Japanese to show staff: food, prayer, hijab &amp; onsen, and help.</b><br>No need to speak a word.</p></div><div style="position:absolute;left:50px;top:470px;width:300px;transform:rotate(-4deg);background:#FFFFFF;border-radius:18px;padding:14px 18px;box-shadow:0 10px 22px rgba(31,42,36,.16);display:grid;gap:4px"><span lang="ja" style="font-family:var(--jp);font-weight:700;font-size:21px;line-height:1.3;color:#1F2A24">豚肉とお酒は食べられません</span><span style="font-size:13px;font-weight:700;color:#1F2A24;opacity:.8">I can't eat pork or alcohol</span></div><div style="position:absolute;left:200px;top:600px;width:300px;transform:rotate(3deg);background:#2F6B4F;border-radius:18px;padding:14px 18px;box-shadow:0 10px 22px rgba(31,42,36,.16);display:grid;gap:4px"><span lang="ja" style="font-family:var(--jp);font-weight:700;font-size:21px;line-height:1.3;color:#FFFFFF">お祈りできる場所はありますか？</span><span style="font-size:13px;font-weight:700;color:#FFFFFF;opacity:.8">Is there a place where I can pray?</span></div></div></div></button></div>
+          <p class="bonus-names">Day Trips · 3/5/7-day plans · Halal Map · Label Decoder · Phrase Cards<br><span>Tap a cover to see it bigger</span></p>
+          <ul>
+            <li>Everything in the Guide</li>
+            <li class="plus"><span><b>Day Trips: Insider Edition</b>: 3 full days out of Tokyo (Kamakura &amp; Enoshima, Kawagoe, Okutama)</span></li>
+            <li class="plus">Interactive halal map you can import into Google Maps</li>
+            <li class="plus">Pocket label decoder: the Japanese words for pork, lard, gelatin and alcohol</li>
+            <li class="plus">Phrase cards in Japanese to show restaurant staff</li>
+            <li class="plus">3, 5 &amp; 7-day Tokyo itineraries: every day planned inside the city, with meals and prayer stops</li>
+            <li class="plus">Free updates for 12 months</li>
+          </ul>
+          <a class="btn btn-primary buy payhip-buy-button" href="https://payhip.com/b/kNXOB" data-product="kNXOB" data-theme="none" data-plan="premium">Get Premium · €19 <span class="arr" aria-hidden="true">→</span></a>
+        </article>
+      </div>
+      <p class="fine"><span>Secure checkout</span><span>Card, Apple Pay, Google Pay or PayPal</span><span>One-time payment, no subscription</span><span>Instant download</span></p>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="section-head rv">
+        <p class="eyebrow">Questions <i lang="ja">問</i></p>
+        <h2>Before you buy</h2>
+      </div>
+      <div class="faq">
+        <details><summary>Is every restaurant in the guide halal certified?</summary><p>No, and the guide says so clearly. Each address is labeled certified, Muslim-owned or pork-free only, so you decide what fits your practice.</p></details>
+        <details><summary>What format is it?</summary><p>A PDF designed for phones. Download it once and read it offline, even without data in the metro.</p></details>
+        <details><summary>How does the Google Maps version work?</summary><p>Premium includes a map file you import into Google Maps (My Maps) in a few clicks. Every spot shows up on your phone with its label, so you can find the nearest halal meal or prayer room.</p></details>
+        <details><summary>Is it useful for families and sisters?</summary><p>Yes. The guide notes which mosques and prayer rooms have a separate women's area, and Amira, one of our two characters, travels in hijab the whole way.</p></details>
+        <details><summary>What language is it in?</summary><p>English. Japanese words are written with their reading and meaning, so you don't need to know any Japanese.</p></details>
+        <details><summary>How do I pay?</summary><p>By card, Apple Pay, Google Pay or PayPal, through Payhip's secure checkout. You don't need a PayPal account. The download link appears right after payment and is also sent by email.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="bye">
+      <h2>See you in Tokyo, in shā' Allāh.<span lang="ja">またね</span></h2>
+      <svg class="foot-art" viewBox="0 0 440 300" role="img" aria-label="Yusuf and Amira wave goodbye">
+  <g transform="translate(30 4)"><g class="who amira"><g><ellipse cx="100" cy="290" rx="44" ry="5" fill="#000" opacity=".1"/><rect x="78" y="190" width="22" height="92" rx="6" fill="#3A3948"/><rect x="100" y="190" width="22" height="92" rx="6" fill="#3A3948"/><rect x="70" y="274" width="30" height="13" rx="6.5" fill="#F4F0E8"/><rect x="100" y="274" width="30" height="13" rx="6.5" fill="#F4F0E8"/><rect x="70" y="283" width="30" height="4" rx="2" fill="#D6CFC2"/><rect x="100" y="283" width="30" height="4" rx="2" fill="#D6CFC2"/><g transform="rotate(4 100 200)"><g transform="translate(66 124)"><g transform="rotate(150)"><g><rect x="-10.5" y="-10.5" width="21" height="61" rx="10.5" fill="#F4E3D7"/><g transform="translate(0 40)"><g transform="rotate(10)"><g class="a-wave"><rect x="-10.5" y="-10.5" width="21" height="46.5" rx="10.5" fill="#F4E3D7"/><g transform="translate(0 36)"><rect x="-9.1" y="8" width="5.2" height="13" rx="2.6" fill="#D9A27E" transform="rotate(14 -6.5 8)"/><rect x="-4.800000000000001" y="8" width="5.2" height="13" rx="2.6" fill="#D9A27E" transform="rotate(4 -2.2 8)"/><rect x="-0.3999999999999999" y="8" width="5.2" height="13" rx="2.6" fill="#D9A27E" transform="rotate(-4 2.2 8)"/><rect x="3.9" y="8" width="5.2" height="13" rx="2.6" fill="#D9A27E" transform="rotate(-14 6.5 8)"/><rect x="7" y="-2" width="5.2" height="11" rx="2.6" fill="#D9A27E" transform="rotate(-48 9.6 0)"/><ellipse cy="5" rx="10" ry="9.5" fill="#D9A27E"/><path d="M14 2 Q20 12 15 24" stroke="#2F6B4F" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M21 -2 Q29 12 22 29" stroke="#2F6B4F" stroke-width="3" fill="none" stroke-linecap="round"/></g></g></g></g></g></g></g><path d="M60 124 C60 112 70 106 82 106 L118 106 C130 106 140 112 140 124 L144 220 C144 224 141 226 137 226 L63 226 C59 226 56 224 56 220 Z" fill="#F4E3D7"/><path d="M93 110 L107 110 L106 226 L92 226 Z" fill="#FFFFFF"/><path d="M118 120 L86 196" stroke="#2F6B4F" stroke-width="5" stroke-linecap="round"/><rect x="70" y="186" width="32" height="22" rx="8" fill="#2F6B4F" transform="rotate(-8 86 197)"/><g transform="translate(134 124)"><g transform="rotate(-8)"><g><rect x="-10.5" y="-10.5" width="21" height="61" rx="10.5" fill="#F4E3D7"/><g transform="translate(0 40)"><g transform="rotate(4)"><g><rect x="-10.5" y="-10.5" width="21" height="46.5" rx="10.5" fill="#F4E3D7"/><g transform="translate(0 36)"><circle cy="4" r="9.5" fill="#D9A27E"/></g></g></g></g></g></g></g><g class="head"><path d="M60 70 C58 40 78 26 100 26 C124 26 142 42 140 70 C142 92 150 112 160 128 C138 140 108 142 68 138 C64 116 61 92 60 70 Z" fill="#E8A0B4"/><ellipse cx="99.2" cy="68" rx="28" ry="32" fill="#D9A27E"/><path d="M80.0 52.5 Q85.4 48.0 90.80000000000001 51.5" stroke="#3A2A22" stroke-width="3.6" fill="none" stroke-linecap="round"/><path d="M116.0 52.5 Q110.6 48.0 105.19999999999999 51.5" stroke="#3A2A22" stroke-width="3.6" fill="none" stroke-linecap="round"/><path d="M80.0 67.8 Q85.4 60.6 90.80000000000001 67.8" stroke="#1E1A17" stroke-width="3.06" fill="none" stroke-linecap="round"/><path d="M105.19999999999999 67.8 Q110.6 60.6 116.0 67.8" stroke="#1E1A17" stroke-width="3.06" fill="none" stroke-linecap="round"/><circle cx="79.10000000000001" cy="75.0" r="6.75" fill="#E58F72" opacity=".75"/><circle cx="116.89999999999999" cy="75.0" r="6.75" fill="#E58F72" opacity=".75"/><path d="M88.1 78.6 L107.9 82.2 Q103.4 93.0 95.3 89.39999999999999 Q90.8 86.7 88.1 78.6 Z" fill="#6B3A28"/><path d="M95.3 89.03999999999999 Q99.8 85.8 103.4 88.5 Q100.7 91.2 95.3 89.03999999999999 Z" fill="#E0846E"/></g></g></g></g></g>
+  <g transform="translate(210 4)"><g class="who yusuf"><g><ellipse cx="100" cy="290" rx="44" ry="5" fill="#000" opacity=".1"/><rect x="78" y="190" width="22" height="92" rx="6" fill="#262B36"/><rect x="100" y="190" width="22" height="92" rx="6" fill="#262B36"/><rect x="70" y="274" width="30" height="13" rx="6.5" fill="#F4F0E8"/><rect x="100" y="274" width="30" height="13" rx="6.5" fill="#F4F0E8"/><rect x="70" y="283" width="30" height="4" rx="2" fill="#D6CFC2"/><rect x="100" y="283" width="30" height="4" rx="2" fill="#D6CFC2"/><g transform="rotate(-4 100 200)"><g transform="translate(64 112)"><g transform="rotate(8)"><g><rect x="-10.5" y="-10.5" width="21" height="61" rx="10.5" fill="#3E7D5E"/><g transform="translate(0 40)"><g transform="rotate(-4)"><g><rect x="-10.5" y="-10.5" width="21" height="46.5" rx="10.5" fill="#3E7D5E"/><g transform="translate(0 36)"><circle cy="4" r="9.5" fill="#B07A55"/></g></g></g></g></g></g></g><g transform="translate(136 112)"><g transform="rotate(-150)"><g><rect x="-10.5" y="-10.5" width="21" height="61" rx="10.5" fill="#3E7D5E"/><g transform="translate(0 40)"><g transform="rotate(-10)"><g class="a-wave"><rect x="-10.5" y="-10.5" width="21" height="46.5" rx="10.5" fill="#3E7D5E"/><g transform="translate(0 36)"><rect x="-9.1" y="8" width="5.2" height="13" rx="2.6" fill="#B07A55" transform="rotate(14 -6.5 8)"/><rect x="-4.800000000000001" y="8" width="5.2" height="13" rx="2.6" fill="#B07A55" transform="rotate(4 -2.2 8)"/><rect x="-0.3999999999999999" y="8" width="5.2" height="13" rx="2.6" fill="#B07A55" transform="rotate(-4 2.2 8)"/><rect x="3.9" y="8" width="5.2" height="13" rx="2.6" fill="#B07A55" transform="rotate(-14 6.5 8)"/><rect x="7" y="-2" width="5.2" height="11" rx="2.6" fill="#B07A55" transform="rotate(-48 9.6 0)"/><ellipse cy="5" rx="10" ry="9.5" fill="#B07A55"/><path d="M-14 2 Q-20 12 -15 24" stroke="#2F6B4F" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M-21 -2 Q-29 12 -22 29" stroke="#2F6B4F" stroke-width="3" fill="none" stroke-linecap="round"/></g></g></g></g></g></g></g><path d="M56 116 C56 104 66 98 80 98 L120 98 C134 98 144 104 144 116 L140 202 C140 206 137 208 133 208 L67 208 C63 208 60 206 60 202 Z" fill="#3E7D5E"/><path d="M92 98 L108 98 L104 208 L88 208 Z" fill="#FFFFFF"/><path d="M118 100 L80 170" stroke="#E8A0B4" stroke-width="6" stroke-linecap="round"/><rect x="62" y="160" width="38" height="25" rx="9" fill="#E8A0B4" transform="rotate(8 81 172)"/><g class="head"><rect x="91" y="88" width="18" height="24" rx="6" fill="#9A6744"/><circle cx="109" cy="50" r="35" fill="#1E1A17"/><circle cx="88" cy="42" r="24" fill="#1E1A17"/><circle cx="74" cy="56" r="12" fill="#1E1A17"/><circle cx="67" cy="66" r="8" fill="#B07A55"/><circle cx="133" cy="66" r="8" fill="#B07A55"/><circle cx="100" cy="64" r="33" fill="#B07A55"/><path d="M83.0 49.75 Q88.7 44.75 94.4 49.75" stroke="#1E1A17" stroke-width="3.8" fill="none" stroke-linecap="round"/><path d="M121.0 49.75 Q115.3 44.75 109.6 49.75" stroke="#1E1A17" stroke-width="3.8" fill="none" stroke-linecap="round"/><g class="eyes"><circle cx="88.7" cy="64" r="4.9399999999999995" fill="#1E1A17"/><circle cx="115.3" cy="64" r="4.9399999999999995" fill="#1E1A17"/></g><circle cx="82.05" cy="73.5" r="7.125" fill="#C9805E" opacity=".75"/><circle cx="121.95" cy="73.5" r="7.125" fill="#C9805E" opacity=".75"/><path d="M91.55 77.30000000000001 L112.45 81.10000000000001 Q107.7 92.5 99.15 88.7 Q94.4 85.85000000000001 91.55 77.30000000000001 Z" fill="#6B3A28"/><path d="M99.15 88.32000000000001 Q103.9 84.9 107.7 87.75 Q104.85 90.60000000000001 99.15 88.32000000000001 Z" fill="#E0846E"/></g></g></g></g></g>
+</svg>
+    </div>
+    <div class="foot-row">
+      <b>Salam Tokyo</b>
+      <p>Instagram <a href="https://www.instagram.com/salamtokyo.jp/" target="_blank" rel="noopener noreferrer">@salamtokyo.jp</a> · Contact: <a href="mailto:salamtokyo@proton.me">salamtokyo@proton.me</a></p>
+      <p>© 2026 Salam Tokyo</p>
+    </div>
+  </div>
+</footer>
+
+<script>(function () {
+  var root = document.documentElement;
+  // 0. Anti-clickjacking: never let another site show this page inside a frame.
+  if (window.top !== window.self) { root.style.display = 'none'; try { window.top.location = window.self.location.href; } catch (e) {} return; }
+
+  // 1. Train navigation: the little Yamanote train follows your reading position.
+  var line = document.querySelector('.line'), train = line && line.querySelector('.train');
+  var links = line ? [].slice.call(line.querySelectorAll('ol a')) : [];
+  var secs = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+  var ticking = false, cur = -1;
+  function update() {
+    ticking = false;
+    if (!line) return;
+    var y = window.scrollY + window.innerHeight * 0.35, i = -1;
+    for (var k = 0; k < secs.length; k++) { if (secs[k] && secs[k].offsetTop <= y) i = k; }
+    var dots = links.map(function (a) { var r = a.getBoundingClientRect(), l = line.getBoundingClientRect(); return r.left + r.width / 2 - l.left - 10; });
+    var x = 0;
+    if (i >= 0) {
+      var s = secs[i], n = secs[i + 1], f = 0;
+      if (n) { f = Math.min(1, Math.max(0, (y - s.offsetTop) / (n.offsetTop - s.offsetTop))); x = dots[i] + (dots[i + 1] - dots[i]) * f; }
+      else { x = dots[i]; }
+    }
+    var w = line.getBoundingClientRect().width - 20;
+    line.style.setProperty('--x', x + 'px');
+    line.style.setProperty('--p', (w > 0 ? x / w : 0).toFixed(4));
+    if (i !== cur) { cur = i; links.forEach(function (a, k) { a.classList.toggle('on', k === i); if (k === i) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); }); }
+  }
+  function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  update();
+
+  // 2. Page preview lightbox.
+  var dlg = document.getElementById('lightbox');
+  if (dlg && typeof dlg.showModal === 'function') {
+    var box = dlg.querySelector('.box');
+    var fit = function () {
+      var pg = box.querySelector('.pg'); if (!pg) return;
+      var s = Math.min((window.innerWidth * 0.92) / 559, (window.innerHeight * 0.82) / 794, 1.4);
+      box.style.width = (559 * s) + 'px'; box.style.height = (794 * s) + 'px';
+      pg.style.transform = 'scale(' + s + ')';
+    };
+    document.querySelectorAll('.thumb').forEach(function (t) {
+      t.addEventListener('click', function () {
+        box.replaceChildren(t.querySelector('.pg').cloneNode(true));
+        dlg.showModal(); fit();
+      });
+    });
+    dlg.querySelector('.close').addEventListener('click', function () { dlg.close(); });
+    dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+    window.addEventListener('resize', fit);
+  }
+
+  // 3. Checkout. Default: Payhip opens over the page (popup). If the popup cannot open
+  //    within 4 seconds, the buyer is sent to the normal Payhip page instead, so a sale is never lost.
+  //    To switch the whole site to the classic redirect, set data-checkout="redirect" on <html>.
+  var buys = [].slice.call(document.querySelectorAll('.buy'));
+  if (root.getAttribute('data-checkout') === 'redirect') {
+    buys.forEach(function (b) { b.classList.remove('payhip-buy-button'); });
+  } else {
+    buys.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var href = b.href;
+        b.classList.add('busy');
+        setTimeout(function () {
+          b.classList.remove('busy');
+          var open = [].some.call(document.querySelectorAll('iframe'), function (f) { return /payhip\.com/.test(f.src || '') && f.offsetParent !== null; });
+          if (!open && document.visibilityState === 'visible') window.location.href = href;
+        }, 4000);
+      });
+    });
+  }
+})();</script>
+
+<script src="https://payhip.com/payhip.js" defer></script>
+</body>
+</html>
